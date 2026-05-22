@@ -12,7 +12,7 @@ import java.util.zip.Inflater;
 import javax.imageio.ImageIO;
 
 // $VF: renamed from: h
-public class class_11 extends InputStream {
+public class GmStreamReader extends InputStream {
    // $VF: renamed from: B java.io.BufferedInputStream
    protected BufferedInputStream field_14;
    // $VF: renamed from: b int
@@ -32,7 +32,7 @@ public class class_11 extends InputStream {
    public void method_43(int var1, boolean var2) {
       this.field_16 = var2;
       if (var1 >= 0) {
-         this.field_17 = class_18.method_84(var1)[1];
+         this.field_17 = GmFileUtils.method_84(var1)[1];
       } else {
          this.field_17 = null;
       }
@@ -47,7 +47,7 @@ public class class_11 extends InputStream {
       return var1 | var2 << 8 | var3 << 16 | var4 << 24;
    }
 
-   public class_11(InputStream var1) {
+   public GmStreamReader(InputStream var1) {
       this.field_16 = false;
       this.field_15 = 0;
       this.field_14 = var1 instanceof BufferedInputStream ? (BufferedInputStream)var1 : new BufferedInputStream(var1);
@@ -199,13 +199,13 @@ public class class_11 extends InputStream {
       this.field_14.close();
    }
 
-   public class_11(File var1) throws FileNotFoundException {
+   public GmStreamReader(File var1) throws FileNotFoundException {
       this.field_16 = false;
       this.field_15 = 0;
       this.field_14 = new BufferedInputStream(new FileInputStream(var1));
    }
 
-   public class_11(String var1) throws FileNotFoundException {
+   public GmStreamReader(String var1) throws FileNotFoundException {
       this.field_16 = false;
       this.field_15 = 0;
       this.field_14 = new BufferedInputStream(new FileInputStream(var1));

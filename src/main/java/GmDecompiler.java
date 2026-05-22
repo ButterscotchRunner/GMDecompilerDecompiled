@@ -29,11 +29,11 @@ import javax.swing.filechooser.FileSystemView;
 
 public class GmDecompiler {
    // $VF: renamed from: M c
-   static class_17 field_18;
+   static RememberingFileChooser field_18;
    // $VF: renamed from: m javax.swing.JList
    static JList field_19;
    // $VF: renamed from: L c
-   static class_17 field_20;
+   static RememberingFileChooser field_20;
    // $VF: renamed from: l javax.swing.JButton
    static JButton field_21;
    // $VF: renamed from: K java.lang.Thread
@@ -45,7 +45,7 @@ public class GmDecompiler {
    // $VF: renamed from: j javax.swing.JTabbedPane
    static JTabbedPane field_25;
    // $VF: renamed from: I t
-   static class_0 field_26;
+   static SimpleFileFilter field_26;
    // $VF: renamed from: i javax.swing.JComboBox
    static JComboBox field_27;
    // $VF: renamed from: H java.lang.String
@@ -82,13 +82,13 @@ public class GmDecompiler {
       }
    };
    // $VF: renamed from: D g
-   static class_16 field_36;
+   static ProgressDialog field_36;
    // $VF: renamed from: d t
-   static class_0 field_37;
+   static SimpleFileFilter field_37;
    // $VF: renamed from: C javax.swing.JButton
    static JButton field_38;
    // $VF: renamed from: c n
-   static class_6 field_39 = new class_6();
+   static MainActionListener field_39 = new MainActionListener();
    // $VF: renamed from: B javax.swing.JTextField
    static JTextField field_40;
    // $VF: renamed from: b javax.swing.JButton
@@ -122,10 +122,10 @@ public class GmDecompiler {
                   method_63();
                   break;
                case 3:
-                  method_59(method_65(), class_18.method_86(method_65(), ".gm6"));
+                  method_59(method_65(), GmFileUtils.method_86(method_65(), ".gm6"));
                   break;
                case 4:
-                  method_58(method_65(), class_18.method_86(method_65(), ".gmk"));
+                  method_58(method_65(), GmFileUtils.method_86(method_65(), ".gmk"));
                   break;
                case 5:
                   method_60();
@@ -149,24 +149,24 @@ public class GmDecompiler {
 
    // $VF: renamed from: A (java.io.File, java.io.File) void
    static void method_58(File var0, File var1) throws IOException, DataFormatException {
-      class_12 var2 = new class_12(var0);
+      ExeStreamReader var2 = new ExeStreamReader(var0);
       ByteArrayOutputStream var3 = new ByteArrayOutputStream();
-      class_1.method_16(var2, var3, false, var1);
+      GmExtractor.method_16(var2, var3, false, var1);
       var2.close();
       ByteArrayInputStream var4 = new ByteArrayInputStream(var3.toByteArray());
       var3 = new ByteArrayOutputStream();
-      class_10 var5;
-      (var5 = new class_10(var3)).method_39(1234321);
+      BinaryWriter var5;
+      (var5 = new BinaryWriter(var3)).method_39(1234321);
       var5.method_39(701);
-      class_18.method_79(var4, var3, true);
-      class_18.method_78(var1, var3.toByteArray());
+      GmFileUtils.method_79(var4, var3, true);
+      GmFileUtils.method_78(var1, var3.toByteArray());
    }
 
    // $VF: renamed from: a (java.io.File, java.io.File) void
    static void method_59(File var0, File var1) throws IOException, DataFormatException {
-      class_12 var2 = new class_12(var0);
+      ExeStreamReader var2 = new ExeStreamReader(var0);
       FileOutputStream var3 = new FileOutputStream(var1);
-      class_1.method_23(var2, var3, false);
+      GmExtractor.method_23(var2, var3, false);
       var2.close();
       var3.close();
    }
@@ -176,29 +176,29 @@ public class GmDecompiler {
       FileInputStream var0 = new FileInputStream(method_65());
       switch (field_27.getSelectedIndex()) {
          case 0:
-            FileOutputStream var6 = new FileOutputStream(class_18.method_86(method_65(), ".gmd"));
-            class_1.method_26(var0, var6);
+            FileOutputStream var6 = new FileOutputStream(GmFileUtils.method_86(method_65(), ".gmd"));
+            GmExtractor.method_26(var0, var6);
             var0.close();
             var6.close();
             break;
          case 1:
-            FileOutputStream var1 = new FileOutputStream(class_18.method_86(method_65(), ".gm6"));
-            class_1.method_23(var0, var1, true);
+            FileOutputStream var1 = new FileOutputStream(GmFileUtils.method_86(method_65(), ".gm6"));
+            GmExtractor.method_23(var0, var1, true);
             var0.close();
             var1.close();
             break;
          case 2:
             ByteArrayOutputStream var2 = new ByteArrayOutputStream();
             BufferedInputStream var3;
-            class_1.method_16(var3 = new BufferedInputStream(var0), var2, true, method_65());
+            GmExtractor.method_16(var3 = new BufferedInputStream(var0), var2, true, method_65());
             var3.close();
             ByteArrayInputStream var4 = new ByteArrayInputStream(var2.toByteArray());
             var2 = new ByteArrayOutputStream();
-            class_10 var5;
-            (var5 = new class_10(var2)).method_39(1234321);
+            BinaryWriter var5;
+            (var5 = new BinaryWriter(var2)).method_39(1234321);
             var5.method_39(701);
-            class_18.method_79(var4, var2, true);
-            class_18.method_76(method_65(), var2.toByteArray(), ".gmk");
+            GmFileUtils.method_79(var4, var2, true);
+            GmFileUtils.method_76(method_65(), var2.toByteArray(), ".gmk");
             break;
          default:
             throw new IOException("This version exe not yet implemented");
@@ -216,33 +216,33 @@ public class GmDecompiler {
 
       field_32 = System.out;
       System.setOut(new PrintStream(new ByteArrayOutputStream()));
-      field_18 = new class_17("gmdecompiler", "lastTarget");
-      class_0 var0 = new class_0(field_35[0], "All Supported Gm Files");
+      field_18 = new RememberingFileChooser("gmdecompiler", "lastTarget");
+      SimpleFileFilter var0 = new SimpleFileFilter(field_35[0], "All Supported Gm Files");
       field_18.addChoosableFileFilter(var0);
 
       int var1;
       for (int var10000 = var1 = 0; var10000 < field_35[0].length; var10000 = ++var1) {
-         field_18.addChoosableFileFilter(new class_0(field_35[0][var1], field_35[1][var1]));
+         field_18.addChoosableFileFilter(new SimpleFileFilter(field_35[0][var1], field_35[1][var1]));
       }
 
       field_18.setFileFilter(var0);
-      field_20 = new class_17("gmdecompiler", "lastIPOutput");
-      field_20.addChoosableFileFilter(field_26 = new class_0("gm6", "GM6 Editable (gm6)"));
-      field_20.addChoosableFileFilter(field_37 = new class_0("gmk", "GM7 Editable (gmk)"));
+      field_20 = new RememberingFileChooser("gmdecompiler", "lastIPOutput");
+      field_20.addChoosableFileFilter(field_26 = new SimpleFileFilter("gm6", "GM6 Editable (gm6)"));
+      field_20.addChoosableFileFilter(field_37 = new SimpleFileFilter("gmk", "GM7 Editable (gmk)"));
    }
 
    // $VF: renamed from: d () void
    static void method_61() throws IOException, DataFormatException {
       field_36.method_70(-1, "Decrypting");
-      class_11 var0;
-      (var0 = new class_11(method_65())).skip(8L);
+      GmStreamReader var0;
+      (var0 = new GmStreamReader(method_65())).skip(8L);
       var0.method_43(var0.method_44(), false);
       byte[] var1;
-      (var1 = class_18.method_72(var0))[0] = -68;
+      (var1 = GmFileUtils.method_72(var0))[0] = -68;
       var1[4] = 1;
-      String[] var2 = class_18.method_87(var0 = new class_11(new ByteArrayInputStream(var1)), true);
-      class_18.method_81(method_65(), var1, 0, var0.method_56(), ".ged");
-      class_18.method_85(method_65(), var0, var2);
+      String[] var2 = GmFileUtils.method_87(var0 = new GmStreamReader(new ByteArrayInputStream(var1)), true);
+      GmFileUtils.method_81(method_65(), var1, 0, var0.method_56(), ".ged");
+      GmFileUtils.method_85(method_65(), var0, var2);
    }
 
    // $VF: renamed from: a (java.lang.String) void
@@ -352,7 +352,7 @@ public class GmDecompiler {
                   return var2x.endsWith("g61") || var2x.endsWith("g70");
                }
             })) != null && var15.length > 0) {
-               var10.add(new class_5(var15[0]));
+               var10.add(new DetectedGame(var15[0]));
             }
          }
       }
@@ -410,21 +410,21 @@ public class GmDecompiler {
    static void method_63() throws IOException, DataFormatException {
       field_36.method_70(-1, "Decrypting");
       File var0;
-      if (!(var0 = class_18.method_86(method_65(), ".ged")).exists()) {
+      if (!(var0 = GmFileUtils.method_86(method_65(), ".ged")).exists()) {
          throw new IOException(
             "Can't find the ged file. Make sure that for <name>.dat,\nthere is <name>.ged in the same folder."
          );
       }
 
-      class_11 var1;
-      String[] var2 = class_18.method_87(var1 = new class_11(var0), false);
+      GmStreamReader var1;
+      String[] var2 = GmFileUtils.method_87(var1 = new GmStreamReader(var0), false);
       var1.close();
       ByteArrayOutputStream var3 = new ByteArrayOutputStream();
-      class_10 var4 = new class_10(var3);
-      class_18.method_74(new class_11(method_65()), var4, 0, false, false);
+      BinaryWriter var4 = new BinaryWriter(var3);
+      GmFileUtils.method_74(new GmStreamReader(method_65()), var4, 0, false, false);
       var4.method_35();
-      var1 = new class_11(new ByteArrayInputStream(var3.toByteArray()));
-      class_18.method_85(method_65(), var1, var2);
+      var1 = new GmStreamReader(new ByteArrayInputStream(var3.toByteArray()));
+      GmFileUtils.method_85(method_65(), var1, var2);
    }
 
    // $VF: renamed from: c () void
@@ -472,19 +472,19 @@ public class GmDecompiler {
    // $VF: renamed from: A () void
    static void method_67() throws IOException {
       field_36.method_70(-1, "Decrypting");
-      class_11 var0 = new class_11(method_65());
-      class_10 var1 = new class_10(class_18.method_86(method_65(), ".gm7"));
-      class_18.method_74(var0, var1, 8, true, true);
+      GmStreamReader var0 = new GmStreamReader(method_65());
+      BinaryWriter var1 = new BinaryWriter(GmFileUtils.method_86(method_65(), ".gm7"));
+      GmFileUtils.method_74(var0, var1, 8, true, true);
       var0.close();
       var1.method_36();
    }
 
    // $VF: renamed from: a () void
    static void method_68() {
-      class_11 var0 = null;
+      GmStreamReader var0 = null;
 
       try {
-         (var0 = new class_11(method_65())).mark(Integer.MAX_VALUE);
+         (var0 = new GmStreamReader(method_65())).mark(Integer.MAX_VALUE);
          int var1 = var0.read();
          var0.reset();
          int var10000 = var1;

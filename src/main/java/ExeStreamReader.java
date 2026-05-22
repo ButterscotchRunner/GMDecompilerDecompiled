@@ -4,16 +4,16 @@ import java.io.IOException;
 import java.io.InputStream;
 
 // $VF: renamed from: i
-public class class_12 extends class_11 {
-   public class_12(File var1) throws FileNotFoundException {
+public class ExeStreamReader extends GmStreamReader {
+   public ExeStreamReader(File var1) throws FileNotFoundException {
       super(var1);
    }
 
-   public class_12(String var1) throws FileNotFoundException {
+   public ExeStreamReader(String var1) throws FileNotFoundException {
       super(var1);
    }
 
-   public class_12(InputStream var1) {
+   public ExeStreamReader(InputStream var1) {
       super(var1);
    }
 

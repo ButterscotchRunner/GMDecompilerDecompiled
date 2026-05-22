@@ -11,19 +11,19 @@ import java.util.zip.Deflater;
 import javax.imageio.ImageIO;
 
 // $VF: renamed from: j
-public class class_10 {
+public class BinaryWriter {
    // $VF: renamed from: a java.io.OutputStream
    private OutputStream field_13;
 
-   public class_10(String var1) throws FileNotFoundException {
+   public BinaryWriter(String var1) throws FileNotFoundException {
       this.field_13 = new BufferedOutputStream(new FileOutputStream(var1));
    }
 
-   public class_10(OutputStream var1) {
+   public BinaryWriter(OutputStream var1) {
       this.field_13 = var1;
    }
 
-   public class_10(File var1) throws FileNotFoundException {
+   public BinaryWriter(File var1) throws FileNotFoundException {
       this.field_13 = new BufferedOutputStream(new FileOutputStream(var1));
    }
 

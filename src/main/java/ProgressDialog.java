@@ -9,15 +9,15 @@ import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
 
 // $VF: renamed from: g
-public class class_16 extends JDialog {
+public class ProgressDialog extends JDialog {
    // $VF: renamed from: b javax.swing.JProgressBar
    public JProgressBar field_49;
    // $VF: renamed from: A long
    private static final long field_50 = 1L;
    // $VF: renamed from: a d
-   private class_15 field_51 = new class_15(this, null);
+   private ProgressDialogListener field_51 = new ProgressDialogListener(this, null);
 
-   public class_16() {
+   public ProgressDialog() {
       super(GmDecompiler.field_30, "Working...");
       this.setModalityType(ModalityType.APPLICATION_MODAL);
       this.setDefaultCloseOperation(2);
@@ -51,7 +51,7 @@ public class class_16 extends JDialog {
          // $VF: renamed from: run () void
          @Override
          public void run() {
-            class_16.this.setVisible(true);
+            ProgressDialog.this.setVisible(true);
          }
       });
       this.setLocationRelativeTo(GmDecompiler.field_30);
@@ -64,12 +64,12 @@ public class class_16 extends JDialog {
          @Override
          public void run() {
             if (var1 >= 0 && var1 <= 100) {
-               class_16.this.field_49.setValue(var1);
+               ProgressDialog.this.field_49.setValue(var1);
             } else {
-               class_16.this.field_49.setIndeterminate(true);
+               ProgressDialog.this.field_49.setIndeterminate(true);
             }
 
-            class_16.this.field_49.setString(var2);
+            ProgressDialog.this.field_49.setString(var2);
          }
       });
    }

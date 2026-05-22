@@ -3,7 +3,7 @@ import java.util.prefs.Preferences;
 import javax.swing.JFileChooser;
 
 // $VF: renamed from: c
-public class class_17 extends JFileChooser {
+public class RememberingFileChooser extends JFileChooser {
    // $VF: renamed from: b java.util.prefs.Preferences
    private Preferences field_52;
    // $VF: renamed from: A long
@@ -17,7 +17,7 @@ public class class_17 extends JFileChooser {
       this.method_71();
    }
 
-   public class_17(String var1, String var2) {
+   public RememberingFileChooser(String var1, String var2) {
       this.field_54 = var2;
       this.field_52 = Preferences.userRoot().node(var1);
       this.setCurrentDirectory(new File(this.field_52.get(var2, this.getCurrentDirectory().getAbsolutePath())));

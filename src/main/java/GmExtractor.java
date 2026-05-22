@@ -15,12 +15,12 @@ import java.util.zip.DataFormatException;
 import javax.imageio.ImageIO;
 
 // $VF: renamed from: s
-public class class_1 {
+public class GmExtractor {
    // $VF: renamed from: a byte[]
    static byte[] field_2 = new byte[]{0, 0, 1, 0, 1, 0, 32, 32, 0, 0, 1, 0, 32, 0, -88, 16, 0, 0, 22, 0, 0, 0};
 
    // $VF: renamed from: F (h, j) java.lang.String[]
-   private static String[] method_0(class_11 var0, class_10 var1) throws IOException, DataFormatException {
+   private static String[] method_0(GmStreamReader var0, BinaryWriter var1) throws IOException, DataFormatException {
       System.out.println("Extracting scripts");
       method_17(4, var0, var1);
       int var2;
@@ -38,8 +38,8 @@ public class class_1 {
             method_17(4, var0, var1);
             byte[] var6 = new byte[var0.method_44()];
             var0.read(var6);
-            var6 = class_18.method_77(var6, 0, var6.length);
-            int[] var7 = class_18.method_84(12345)[1];
+            var6 = GmFileUtils.method_77(var6, 0, var6.length);
+            int[] var7 = GmFileUtils.method_84(12345)[1];
             int var8 = 0;
 
             for (int var10 = var8; var10 < var6.length; var10 = ++var8) {
@@ -58,7 +58,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: f (h, j) java.lang.String[]
-   private static String[] method_1(class_11 var0, class_10 var1) throws IOException {
+   private static String[] method_1(GmStreamReader var0, BinaryWriter var1) throws IOException {
       System.out.println("Extracting objects");
       method_17(4, var0, var1);
       int var2;
@@ -92,7 +92,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: E (h, j) java.lang.String[]
-   private static String[] method_2(class_11 var0, class_10 var1) throws IOException {
+   private static String[] method_2(GmStreamReader var0, BinaryWriter var1) throws IOException {
       System.out.println("Extracting fonts");
       method_17(4, var0, var1);
       int var2;
@@ -125,7 +125,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: e (h, j) java.lang.String[]
-   private static String[] method_3(class_11 var0, class_10 var1) throws IOException {
+   private static String[] method_3(GmStreamReader var0, BinaryWriter var1) throws IOException {
       System.out.println("Extracting paths");
       method_17(4, var0, var1);
       int var2;
@@ -154,7 +154,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: D (h, j) java.lang.String[]
-   private static String[] method_4(class_11 var0, class_10 var1) throws IOException, DataFormatException {
+   private static String[] method_4(GmStreamReader var0, BinaryWriter var1) throws IOException, DataFormatException {
       System.out.println("Extracting backgrounds");
       method_17(4, var0, var1);
       int var2;
@@ -195,7 +195,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, int) int
-   static int method_5(class_11 var0, int var1) throws IOException {
+   static int method_5(GmStreamReader var0, int var1) throws IOException {
       int var2 = var1;
       int var3 = var0.read();
 
@@ -221,7 +221,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: d (h, j) void
-   static void method_6(class_11 var0, class_10 var1) throws IOException {
+   static void method_6(GmStreamReader var0, BinaryWriter var1) throws IOException {
       int var2 = var0.method_44();
       var1.method_39(var2);
       method_17(var2, var0, var1);
@@ -241,7 +241,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: C (h, j) java.lang.String[]
-   private static String[] method_8(class_11 var0, class_10 var1) throws IOException {
+   private static String[] method_8(GmStreamReader var0, BinaryWriter var1) throws IOException {
       System.out.println("Extracting sounds");
       method_17(4, var0, var1);
       int var2;
@@ -274,10 +274,10 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, j, java.io.File) java.lang.String[]
-   static String[] method_9(class_11 var0, class_10 var1, File var2) throws IOException, DataFormatException {
+   static String[] method_9(GmStreamReader var0, BinaryWriter var1, File var2) throws IOException, DataFormatException {
       int var3 = var0.method_44();
       File var4;
-      if (!(var4 = class_18.method_80(var2, var2.getName() + "_extensions")).exists() && var3 > 0) {
+      if (!(var4 = GmFileUtils.method_80(var2, var2.getName() + "_extensions")).exists() && var3 > 0) {
          var4.mkdir();
       }
 
@@ -288,8 +288,8 @@ public class class_1 {
          int var7 = var0.method_44();
          String var8 = var0.method_54();
          var5[var6] = var8;
-         class_10 var9;
-         (var9 = new class_10(new File(var4.getAbsolutePath() + File.separator + var8 + ".ged"))).method_39(var7);
+         BinaryWriter var9;
+         (var9 = new BinaryWriter(new File(var4.getAbsolutePath() + File.separator + var8 + ".ged"))).method_39(var7);
          var9.method_39(1);
          var9.method_41(var8);
          method_6(var0, var9);
@@ -341,7 +341,7 @@ public class class_1 {
 
          int var21;
          for (int var25 = var21 = 0; var25 < var10; var25 = ++var21) {
-            class_18.method_78(new File(var4.getAbsolutePath() + File.separator + var11[var21]), var20[var21]);
+            GmFileUtils.method_78(new File(var4.getAbsolutePath() + File.separator + var11[var21]), var20[var21]);
          }
 
          var0.method_43(-1, false);
@@ -352,7 +352,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: c (h, j) java.lang.String[]
-   private static String[] method_10(class_11 var0, class_10 var1) throws IOException {
+   private static String[] method_10(GmStreamReader var0, BinaryWriter var1) throws IOException {
       System.out.println("Extracting rooms");
       method_17(4, var0, var1);
       int var2;
@@ -422,13 +422,13 @@ public class class_1 {
    }
 
    // $VF: renamed from: B (h, j) void
-   private static void method_11(class_11 var0, class_10 var1) throws IOException, DataFormatException {
+   private static void method_11(GmStreamReader var0, BinaryWriter var1) throws IOException, DataFormatException {
       method_17(20, var0, var1);
       method_6(var0, var1);
       method_17(32, var0, var1);
       byte[] var2 = new byte[var0.method_44()];
       var0.read(var2);
-      var2 = class_18.method_77(var2, 0, var2.length);
+      var2 = GmFileUtils.method_77(var2, 0, var2.length);
       var1.method_29(var2);
       method_17(4, var0, var1);
       int var3 = var0.method_44();
@@ -442,7 +442,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: b (h, j) java.lang.String[]
-   private static String[] method_12(class_11 var0, class_10 var1) throws IOException, DataFormatException {
+   private static String[] method_12(GmStreamReader var0, BinaryWriter var1) throws IOException, DataFormatException {
       System.out.println("Extracting sprites");
       method_17(4, var0, var1);
       int var2;
@@ -476,7 +476,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, j, int, boolean, boolean, java.util.ArrayList, byte[]) void
-   private static void method_13(class_11 var0, class_10 var1, int var2, boolean var3, boolean var4, ArrayList<String> var5, byte[] var6) throws IOException {
+   private static void method_13(GmStreamReader var0, BinaryWriter var1, int var2, boolean var3, boolean var4, ArrayList<String> var5, byte[] var6) throws IOException {
       System.out.println("Extracting settings");
       var0.skip(16L);
       method_17(8, var0, var1);
@@ -520,7 +520,7 @@ public class class_1 {
          }
 
          if (var10 != null) {
-            var6 = class_18.method_72(var10);
+            var6 = GmFileUtils.method_72(var10);
          } else {
             var6 = new byte[0];
             System.out.println("icon not found, you'll need to manually add an icon to make the file valid");
@@ -556,7 +556,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: A (h, j) java.lang.String[]
-   private static String[] method_14(class_11 var0, class_10 var1) throws IOException {
+   private static String[] method_14(GmStreamReader var0, BinaryWriter var1) throws IOException {
       System.out.println("Extracting timelines");
       method_17(4, var0, var1);
       int var2;
@@ -587,7 +587,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, j) void
-   static void method_15(class_11 var0, class_10 var1) throws IOException {
+   static void method_15(GmStreamReader var0, BinaryWriter var1) throws IOException {
       method_17(4, var0, var1);
       int var2 = var0.method_44();
       var1.method_39(var2);
@@ -616,7 +616,7 @@ public class class_1 {
 
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream, boolean, java.io.File) void
    static void method_16(InputStream var0, OutputStream var1, boolean var2, File var3) throws IOException, DataFormatException {
-      class_11 var4 = var0 instanceof class_11 ? (class_11)var0 : new class_11(var0);
+      GmStreamReader var4 = var0 instanceof GmStreamReader ? (GmStreamReader)var0 : new GmStreamReader(var0);
       int[] var5 = new int[]{1752016, 1966052, 1966224, 1966388, 1966484, 1966736};
       byte[] var6 = (byte[])null;
       String[] var7 = (String[])null;
@@ -645,7 +645,7 @@ public class class_1 {
          var4.skip(1980000 - var5[1]);
       }
 
-      class_10 var8 = new class_10(var1);
+      BinaryWriter var8 = new BinaryWriter(var1);
       GmDecompiler.field_36.method_70(-1, "Extracting main settings block");
       byte[] var9 = method_21(var4, var7, var6);
       System.out.println("Skipping D3DX8.dll");
@@ -657,16 +657,16 @@ public class class_1 {
       int var11;
       byte[] var12 = new byte[var11 = var4.method_44()];
       var4.read(var12);
-      var12 = class_18.method_77(var12, 0, var11);
+      var12 = GmFileUtils.method_77(var12, 0, var11);
       ByteArrayInputStream var13 = new ByteArrayInputStream(var12);
-      class_11 var14 = new class_11(var13);
+      GmStreamReader var14 = new GmStreamReader(var13);
       ByteArrayOutputStream var15 = new ByteArrayOutputStream();
-      class_10 var16 = new class_10(var15);
-      class_18.method_74(var14, var16, 0, true, true);
+      BinaryWriter var16 = new BinaryWriter(var15);
+      GmFileUtils.method_74(var14, var16, 0, true, true);
       var16.method_35();
       byte[] var17 = var15.toByteArray();
-      class_18.method_76(GmDecompiler.method_65(), var17, ".gmr");
-      (var4 = new class_11(new ByteArrayInputStream(var17))).skip(4L);
+      GmFileUtils.method_76(GmDecompiler.method_65(), var17, ".gmr");
+      (var4 = new GmStreamReader(new ByteArrayInputStream(var17))).skip(4L);
       method_17(20, var4, var8);
       var8.method_35();
       var1.write(var9);
@@ -704,7 +704,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (int, h, j) void
-   static void method_17(int var0, class_11 var1, class_10 var2) throws IOException {
+   static void method_17(int var0, GmStreamReader var1, BinaryWriter var2) throws IOException {
       int var3;
       for (int var10000 = var3 = 0; var10000 < var0; var10000 = ++var3) {
          var2.method_31(var1.read());
@@ -712,7 +712,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (j, int, int, java.lang.String, java.lang.String[]) void
-   static void method_18(class_10 var0, int var1, int var2, String var3, String[] var4) throws IOException {
+   static void method_18(BinaryWriter var0, int var1, int var2, String var3, String[] var4) throws IOException {
       var0.method_39(var1);
       var0.method_39(var2);
       var0.method_39(0);
@@ -740,7 +740,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, j, java.lang.String[][], boolean) void
-   private static void method_19(class_11 var0, class_10 var1, String[][] var2, boolean var3) throws IOException {
+   private static void method_19(GmStreamReader var0, BinaryWriter var1, String[][] var2, boolean var3) throws IOException {
       method_17(4, var0, var1);
       int[] var4 = new int[var0.method_44()];
 
@@ -781,7 +781,7 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, int, int) byte[][]
-   static byte[][] method_20(class_11 var0, int var1, int var2) throws IOException, DataFormatException {
+   static byte[][] method_20(GmStreamReader var0, int var1, int var2) throws IOException, DataFormatException {
       if (var1 == 1) {
          var0.skip(4L);
          var0.mark(Integer.MAX_VALUE);
@@ -832,9 +832,9 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, java.lang.String[], byte[]) byte[]
-   private static byte[] method_21(class_11 var0, String[] var1, byte[] var2) throws IOException {
+   private static byte[] method_21(GmStreamReader var0, String[] var1, byte[] var2) throws IOException {
       ByteArrayOutputStream var3 = new ByteArrayOutputStream();
-      class_10 var4 = new class_10(var3);
+      BinaryWriter var4 = new BinaryWriter(var3);
       System.out.println("Extracting settings");
       var0.skip(12L);
       method_17(92, var0, var4);
@@ -876,7 +876,7 @@ public class class_1 {
          }
 
          if (var11 != null) {
-            var2 = class_18.method_72(var11);
+            var2 = GmFileUtils.method_72(var11);
          } else {
             var2 = new byte[0];
             System.out.println("icon not found, you'll need to manually add an icon to make the file valid");
@@ -921,10 +921,10 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (h, j, int, int, java.lang.String, int) void
-   static void method_22(class_11 var0, class_10 var1, int var2, int var3, String var4, int var5) throws IOException, DataFormatException {
+   static void method_22(GmStreamReader var0, BinaryWriter var1, int var2, int var3, String var4, int var5) throws IOException, DataFormatException {
       byte[] var6 = new byte[var0.method_44()];
       var0.read(var6);
-      var6 = class_18.method_77(var6, 0, var6.length);
+      var6 = GmFileUtils.method_77(var6, 0, var6.length);
       BufferedImage var7;
       Graphics var8;
       (var8 = (var7 = new BufferedImage(var2, var3, 5)).getGraphics()).setColor(new Color(GmDecompiler.field_24));
@@ -942,7 +942,7 @@ public class class_1 {
 
       ByteArrayOutputStream var14 = new ByteArrayOutputStream();
       ImageIO.write(var7, "bmp", var14);
-      var6 = class_18.method_83(var6 = var14.toByteArray(), 0, var6.length);
+      var6 = GmFileUtils.method_83(var6 = var14.toByteArray(), 0, var6.length);
       var1.method_29(var6);
    }
 
@@ -950,7 +950,7 @@ public class class_1 {
    static void method_23(InputStream var0, OutputStream var1, boolean var2) throws IOException, DataFormatException {
       GmDecompiler.field_36.method_70(-1, "Initialising");
       int[][] var3 = new int[][]{{0, 700000, 800000, 1420000, 1600000}, {-1, 457832, 486668, 1296488, 1393932}};
-      class_11 var4 = var0 instanceof class_11 ? (class_11)var0 : new class_11(var0);
+      GmStreamReader var4 = var0 instanceof GmStreamReader ? (GmStreamReader)var0 : new GmStreamReader(var0);
       var4.mark(Integer.MAX_VALUE);
       boolean var5 = false;
       int var6 = -1;
@@ -991,17 +991,17 @@ public class class_1 {
       boolean var27 = var4.method_49();
       boolean var28 = var4.method_49();
       String var12 = var4.method_54();
-      String var13 = class_18.method_73(GmDecompiler.method_65()).getAbsolutePath() + File.separator;
+      String var13 = GmFileUtils.method_73(GmDecompiler.method_65()).getAbsolutePath() + File.separator;
       ArrayList var14 = new ArrayList();
 
       for (String var35 = var12; !var35.equals("READY"); var35 = var12 = var4.method_54()) {
          if (!var12.equals("D3DX8.dll")) {
             byte[] var15 = new byte[var4.method_44()];
             var4.read(var15);
-            var15 = class_18.method_77(var15, 0, var15.length);
+            var15 = GmFileUtils.method_77(var15, 0, var15.length);
             var14.add(var13 + var12);
             System.out.println("Writing file: " + var12);
-            class_18.method_78(new File(var13 + var12), var15);
+            GmFileUtils.method_78(new File(var13 + var12), var15);
          } else {
             System.out.println("Skipping D3DX8.dll");
             var4.skip(var4.method_44());
@@ -1012,25 +1012,25 @@ public class class_1 {
       var30 = (var30 = GmDecompiler.method_65().getAbsolutePath()).substring(0, Math.max(0, var30.lastIndexOf(".exe")));
       if (new File(var30 + ".gmr").exists()) {
          System.out.println("Previous gmr file being used");
-         var4 = new class_11(new FileInputStream(new File(var30 + ".gmr")));
+         var4 = new GmStreamReader(new FileInputStream(new File(var30 + ".gmr")));
       } else {
          System.out.println("decompressing and decrypting");
          int var16;
          byte[] var17 = new byte[var16 = var4.method_44()];
          var4.read(var17);
          GmDecompiler.field_36.method_70(-1, "Decompressing Data");
-         var17 = class_18.method_77(var17, 0, var16);
+         var17 = GmFileUtils.method_77(var17, 0, var16);
          ByteArrayInputStream var18 = new ByteArrayInputStream(var17);
-         class_11 var19 = new class_11(var18);
+         GmStreamReader var19 = new GmStreamReader(var18);
          ByteArrayOutputStream var20 = new ByteArrayOutputStream();
-         class_10 var21 = new class_10(var20);
-         class_18.method_74(var19, var21, -4, true, false);
+         BinaryWriter var21 = new BinaryWriter(var20);
+         GmFileUtils.method_74(var19, var21, -4, true, false);
          var21.method_35();
          byte[] var22 = var20.toByteArray();
-         var4 = new class_11(new ByteArrayInputStream(var22));
+         var4 = new GmStreamReader(new ByteArrayInputStream(var22));
       }
 
-      class_10 var32 = new class_10(var1);
+      BinaryWriter var32 = new BinaryWriter(var1);
       GmDecompiler.field_36.method_70(-1, "Reading Game Settings");
       method_13(var4, var32, var26, var27, var28, var14, var25);
       String[][] var34 = new String[9][];
@@ -1064,12 +1064,12 @@ public class class_1 {
    }
 
    // $VF: renamed from: a (j, int, java.lang.String, java.lang.String[]) void
-   static void method_24(class_10 var0, int var1, String var2, String[] var3) throws IOException {
+   static void method_24(BinaryWriter var0, int var1, String var2, String[] var3) throws IOException {
       method_18(var0, 1, var1, var2, var3);
    }
 
    // $VF: renamed from: a (h, j, java.lang.String[]) void
-   private static void method_25(class_11 var0, class_10 var1, String[] var2) throws IOException, DataFormatException {
+   private static void method_25(GmStreamReader var0, BinaryWriter var1, String[] var2) throws IOException, DataFormatException {
       System.out.println("rebuilding second game info block");
       method_17(8, var0, var1);
       method_17(4, var0, var1);
@@ -1104,7 +1104,7 @@ public class class_1 {
       method_17(32, var0, var1);
       byte[] var9 = new byte[var0.method_44()];
       var0.read(var9);
-      byte[] var10 = class_18.method_77(var9, 0, var9.length);
+      byte[] var10 = GmFileUtils.method_77(var9, 0, var9.length);
       var1.method_29(var10);
       method_17(4, var0, var1);
       var5 = var0.method_44();
@@ -1119,13 +1119,13 @@ public class class_1 {
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream) void
    static void method_26(InputStream var0, OutputStream var1) throws IOException {
       GmDecompiler.field_36.method_70(-1, "Decrypting");
-      class_11 var2;
-      (var2 = new class_11(var0)).skip(1500000L);
+      GmStreamReader var2;
+      (var2 = new GmStreamReader(var0)).skip(1500000L);
       if (var2.method_44() != 1230500) {
          throw new IOException("Not a gm5 exe");
       }
 
-      var2.method_47(class_18.method_75(var2.method_44())[1], false);
+      var2.method_47(GmFileUtils.method_75(var2.method_44())[1], false);
       var2.skip(4L);
       var2.skip(var2.method_44());
 

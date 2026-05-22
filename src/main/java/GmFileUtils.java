@@ -9,7 +9,7 @@ import java.util.zip.Deflater;
 import java.util.zip.Inflater;
 
 // $VF: renamed from: b
-public class class_18 {
+public class GmFileUtils {
    // $VF: renamed from: a (java.io.InputStream) byte[]
    static byte[] method_72(InputStream var0) throws IOException {
       ByteArrayOutputStream var1 = new ByteArrayOutputStream();
@@ -32,7 +32,7 @@ public class class_18 {
    }
 
    // $VF: renamed from: a (h, j, int, boolean, boolean) void
-   static void method_74(class_11 var0, class_10 var1, int var2, boolean var3, boolean var4) throws IOException {
+   static void method_74(GmStreamReader var0, BinaryWriter var1, int var2, boolean var3, boolean var4) throws IOException {
       int var5;
       if (var2 >= 0) {
          for (int var10000 = var5 = 0; var10000 < var2; var10000 = ++var5) {
@@ -116,8 +116,8 @@ public class class_18 {
 
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream, boolean) void
    static void method_79(InputStream var0, OutputStream var1, boolean var2) throws IOException {
-      class_10 var3;
-      (var3 = new class_10(var1)).method_39(0);
+      BinaryWriter var3;
+      (var3 = new BinaryWriter(var1)).method_39(0);
       var3.method_39(0);
       var3.method_39(248);
       var1.write(var0.read());
@@ -208,7 +208,7 @@ public class class_18 {
    }
 
    // $VF: renamed from: a (java.io.File, h, java.lang.String[]) void
-   static void method_85(File var0, class_11 var1, String[] var2) throws IOException, DataFormatException {
+   static void method_85(File var0, GmStreamReader var1, String[] var2) throws IOException, DataFormatException {
       String var3;
       String var4 = (var3 = var0.getAbsolutePath()).substring(0, var3.lastIndexOf(File.separator) + 1);
       String[] var8 = var2;
@@ -238,7 +238,7 @@ public class class_18 {
    }
 
    // $VF: renamed from: a (h, boolean) java.lang.String[]
-   static String[] method_87(class_11 var0, boolean var1) throws IOException {
+   static String[] method_87(GmStreamReader var0, boolean var1) throws IOException {
       var0.skip(8L);
       var0.skip(var0.method_44());
       var0.skip(var0.method_44());

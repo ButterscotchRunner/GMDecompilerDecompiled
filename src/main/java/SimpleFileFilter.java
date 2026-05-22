@@ -2,7 +2,7 @@ import java.io.File;
 import javax.swing.filechooser.FileFilter;
 
 // $VF: renamed from: t
-class class_0 extends FileFilter {
+class SimpleFileFilter extends FileFilter {
    // $VF: renamed from: A java.lang.String[]
    String[] field_0;
    // $VF: renamed from: a java.lang.String
@@ -28,7 +28,7 @@ class class_0 extends FileFilter {
       return false;
    }
 
-   class_0(String var1, String var2) {
+   SimpleFileFilter(String var1, String var2) {
       this.field_0 = new String[]{"." + var1};
       this.field_1 = var2;
    }
@@ -38,7 +38,7 @@ class class_0 extends FileFilter {
       return this.field_1;
    }
 
-   class_0(String[] var1, String var2) {
+   SimpleFileFilter(String[] var1, String var2) {
       this.field_0 = new String[var1.length];
 
       int var3;

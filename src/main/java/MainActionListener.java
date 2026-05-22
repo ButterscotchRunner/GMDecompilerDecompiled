@@ -5,7 +5,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 // $VF: renamed from: n
-class class_6 implements ActionListener {
+class MainActionListener implements ActionListener {
    @Override
    public void actionPerformed(ActionEvent var1) {
       if (var1.getSource() == GmDecompiler.field_29) {
@@ -44,7 +44,7 @@ class class_6 implements ActionListener {
       } else if (var1.getSource() == GmDecompiler.field_23) {
          GmDecompiler.method_66();
       } else if (var1.getSource() == GmDecompiler.field_38) {
-         GmDecompiler.field_36 = new class_16();
+         GmDecompiler.field_36 = new ProgressDialog();
          GmDecompiler.field_22 = new Thread() {
             // $VF: renamed from: run () void
             @Override
@@ -66,7 +66,7 @@ class class_6 implements ActionListener {
             GmDecompiler.method_62("Choose a game first");
          } else {
             String var4;
-            if (((class_5)GmDecompiler.field_19.getSelectedValue()).method_27().equals("g61")) {
+            if (((DetectedGame)GmDecompiler.field_19.getSelectedValue()).method_27().equals("g61")) {
                var4 = ".gm6";
                GmDecompiler.field_20.setFileFilter(GmDecompiler.field_26);
             } else {
@@ -86,7 +86,7 @@ class class_6 implements ActionListener {
             }
          }
       } else if (var1.getSource() == GmDecompiler.field_34) {
-         GmDecompiler.field_36 = new class_16();
+         GmDecompiler.field_36 = new ProgressDialog();
          GmDecompiler.field_22 = new Thread() {
             // $VF: renamed from: run () void
             @Override
@@ -94,7 +94,7 @@ class class_6 implements ActionListener {
                if (GmDecompiler.field_19.getSelectedIndex() == -1) {
                   GmDecompiler.method_62("Choose a game first");
                } else {
-                  final class_5 var2 = (class_5)GmDecompiler.field_19.getSelectedValue();
+                  final DetectedGame var2 = (DetectedGame)GmDecompiler.field_19.getSelectedValue();
 
                   try {
                      GmDecompiler.field_36.method_69();
@@ -120,7 +120,7 @@ class class_6 implements ActionListener {
                            JOptionPane.showMessageDialog(
                               GmDecompiler.field_30,
                               "Game successfully decompiled.\nYou'll need to get the other files from:\n"
-                                 + class_18.method_73(var2.field_5).getAbsolutePath()
+                                 + GmFileUtils.method_73(var2.field_5).getAbsolutePath()
                            );
                         }
                      }

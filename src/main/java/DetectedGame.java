@@ -1,7 +1,7 @@
 import java.io.File;
 
 // $VF: renamed from: o
-class class_5 {
+class DetectedGame {
    // $VF: renamed from: c double
    double field_4;
    // $VF: renamed from: B java.io.File
@@ -18,7 +18,7 @@ class class_5 {
       return this.field_6;
    }
 
-   public class_5(File var1) {
+   public DetectedGame(File var1) {
       this.field_5 = var1;
       String var2 = var1.getAbsolutePath();
       this.field_8 = var2.substring(var2.lastIndexOf(File.separatorChar) + 1, var2.lastIndexOf(46));
