@@ -100,18 +100,18 @@ public class GmDecompiler {
 
    // $VF: renamed from: e () void
    static void onProcess() {
-      int var0 = typeCombo.getSelectedIndex();
+      int typeIdx = typeCombo.getSelectedIndex();
       if (getSourceFile() == null || !getSourceFile().exists()) {
          showError("File does not exist. Choose another one.");
-      } else if (var0 == -1) {
+      } else if (typeIdx == -1) {
          showError("Please choose a valid file, or choose a file type manually");
-      } else if (var0 == 5 && exeVersionCombo.getSelectedIndex() == -1) {
+      } else if (typeIdx == 5 && exeVersionCombo.getSelectedIndex() == -1) {
          showError("Please choose a valid exe, or choose the exe version manually");
       } else {
          progressDialog.show();
 
          try {
-            switch (var0) {
+            switch (typeIdx) {
                case 0:
                   decompileToGm7();
                   break;
@@ -139,66 +139,66 @@ public class GmDecompiler {
                   JOptionPane.showMessageDialog(GmDecompiler.mainFrame, "File processed successfully");
                }
             });
-         } catch (Exception var2) {
-            JOptionPane.showMessageDialog(mainFrame, var2.getMessage(), "Error", 0);
+         } catch (Exception ex) {
+            JOptionPane.showMessageDialog(mainFrame, ex.getMessage(), "Error", 0);
             progressDialog.dispose();
-            var2.printStackTrace();
+            ex.printStackTrace();
          }
       }
    }
 
    // $VF: renamed from: A (java.io.File, java.io.File) void
-   static void exeToGmk(File var0, File var1) throws IOException, DataFormatException {
-      ExeStreamReader var2 = new ExeStreamReader(var0);
-      ByteArrayOutputStream var3 = new ByteArrayOutputStream();
-      GmExtractor.extractInstantPlay(var2, var3, false, var1);
-      var2.close();
-      ByteArrayInputStream var4 = new ByteArrayInputStream(var3.toByteArray());
-      var3 = new ByteArrayOutputStream();
-      BinaryWriter var5;
-      (var5 = new BinaryWriter(var3)).writeInt(1234321);
-      var5.writeInt(701);
-      GmFileUtils.writeGmkHeader(var4, var3, true);
-      GmFileUtils.writeFile(var1, var3.toByteArray());
+   static void exeToGmk(File source, File target) throws IOException, DataFormatException {
+      ExeStreamReader reader = new ExeStreamReader(source);
+      ByteArrayOutputStream extracted = new ByteArrayOutputStream();
+      GmExtractor.extractInstantPlay(reader, extracted, false, target);
+      reader.close();
+      ByteArrayInputStream extractedIn = new ByteArrayInputStream(extracted.toByteArray());
+      ByteArrayOutputStream finalOut = new ByteArrayOutputStream();
+      BinaryWriter writer = new BinaryWriter(finalOut);
+      writer.writeInt(1234321);
+      writer.writeInt(701);
+      GmFileUtils.writeGmkHeader(extractedIn, finalOut, true);
+      GmFileUtils.writeFile(target, finalOut.toByteArray());
    }
 
    // $VF: renamed from: a (java.io.File, java.io.File) void
-   static void exeToGm6(File var0, File var1) throws IOException, DataFormatException {
-      ExeStreamReader var2 = new ExeStreamReader(var0);
-      FileOutputStream var3 = new FileOutputStream(var1);
-      GmExtractor.extractStandalone(var2, var3, false);
-      var2.close();
-      var3.close();
+   static void exeToGm6(File source, File target) throws IOException, DataFormatException {
+      ExeStreamReader reader = new ExeStreamReader(source);
+      FileOutputStream out = new FileOutputStream(target);
+      GmExtractor.extractStandalone(reader, out, false);
+      reader.close();
+      out.close();
    }
 
    // $VF: renamed from: D () void
    static void convertExe() throws IOException, DataFormatException {
-      FileInputStream var0 = new FileInputStream(getSourceFile());
+      FileInputStream in = new FileInputStream(getSourceFile());
       switch (exeVersionCombo.getSelectedIndex()) {
          case 0:
-            FileOutputStream var6 = new FileOutputStream(GmFileUtils.replaceExtension(getSourceFile(), ".gmd"));
-            GmExtractor.writeDecryptedData(var0, var6);
-            var0.close();
-            var6.close();
+            FileOutputStream gmdOut = new FileOutputStream(GmFileUtils.replaceExtension(getSourceFile(), ".gmd"));
+            GmExtractor.writeDecryptedData(in, gmdOut);
+            in.close();
+            gmdOut.close();
             break;
          case 1:
-            FileOutputStream var1 = new FileOutputStream(GmFileUtils.replaceExtension(getSourceFile(), ".gm6"));
-            GmExtractor.extractStandalone(var0, var1, true);
-            var0.close();
-            var1.close();
+            FileOutputStream gm6Out = new FileOutputStream(GmFileUtils.replaceExtension(getSourceFile(), ".gm6"));
+            GmExtractor.extractStandalone(in, gm6Out, true);
+            in.close();
+            gm6Out.close();
             break;
          case 2:
-            ByteArrayOutputStream var2 = new ByteArrayOutputStream();
-            BufferedInputStream var3;
-            GmExtractor.extractInstantPlay(var3 = new BufferedInputStream(var0), var2, true, getSourceFile());
-            var3.close();
-            ByteArrayInputStream var4 = new ByteArrayInputStream(var2.toByteArray());
-            var2 = new ByteArrayOutputStream();
-            BinaryWriter var5;
-            (var5 = new BinaryWriter(var2)).writeInt(1234321);
-            var5.writeInt(701);
-            GmFileUtils.writeGmkHeader(var4, var2, true);
-            GmFileUtils.writeFileWithExt(getSourceFile(), var2.toByteArray(), ".gmk");
+            ByteArrayOutputStream extracted = new ByteArrayOutputStream();
+            BufferedInputStream buffered = new BufferedInputStream(in);
+            GmExtractor.extractInstantPlay(buffered, extracted, true, getSourceFile());
+            buffered.close();
+            ByteArrayInputStream extractedIn = new ByteArrayInputStream(extracted.toByteArray());
+            ByteArrayOutputStream finalOut = new ByteArrayOutputStream();
+            BinaryWriter writer = new BinaryWriter(finalOut);
+            writer.writeInt(1234321);
+            writer.writeInt(701);
+            GmFileUtils.writeGmkHeader(extractedIn, finalOut, true);
+            GmFileUtils.writeFileWithExt(getSourceFile(), finalOut.toByteArray(), ".gmk");
             break;
          default:
             throw new IOException("This version exe not yet implemented");
@@ -210,22 +210,21 @@ public class GmDecompiler {
 
       try {
          UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-      } catch (Exception var2) {
-         var2.printStackTrace();
+      } catch (Exception ex) {
+         ex.printStackTrace();
       }
 
       originalOut = System.out;
       System.setOut(new PrintStream(new ByteArrayOutputStream()));
       sourceChooser = new RememberingFileChooser("gmdecompiler", "lastTarget");
-      SimpleFileFilter var0 = new SimpleFileFilter(FILE_TYPES[0], "All Supported Gm Files");
-      sourceChooser.addChoosableFileFilter(var0);
+      SimpleFileFilter allFilter = new SimpleFileFilter(FILE_TYPES[0], "All Supported Gm Files");
+      sourceChooser.addChoosableFileFilter(allFilter);
 
-      int var1;
-      for (int var10000 = var1 = 0; var10000 < FILE_TYPES[0].length; var10000 = ++var1) {
-         sourceChooser.addChoosableFileFilter(new SimpleFileFilter(FILE_TYPES[0][var1], FILE_TYPES[1][var1]));
+      for (int i = 0; i < FILE_TYPES[0].length; i++) {
+         sourceChooser.addChoosableFileFilter(new SimpleFileFilter(FILE_TYPES[0][i], FILE_TYPES[1][i]));
       }
 
-      sourceChooser.setFileFilter(var0);
+      sourceChooser.setFileFilter(allFilter);
       targetChooser = new RememberingFileChooser("gmdecompiler", "lastIPOutput");
       targetChooser.addChoosableFileFilter(gmFileFilter = new SimpleFileFilter("gm6", "GM6 Editable (gm6)"));
       targetChooser.addChoosableFileFilter(gmExtFilter = new SimpleFileFilter("gmk", "GM7 Editable (gmk)"));
@@ -234,45 +233,46 @@ public class GmDecompiler {
    // $VF: renamed from: d () void
    static void decompileGex() throws IOException, DataFormatException {
       progressDialog.update(-1, "Decrypting");
-      GmStreamReader var0;
-      (var0 = new GmStreamReader(getSourceFile())).skip(8L);
-      var0.setDecryptionVersion(var0.readInt(), false);
-      byte[] var1;
-      (var1 = GmFileUtils.readAllBytes(var0))[0] = -68;
-      var1[4] = 1;
-      String[] var2 = GmFileUtils.readExeExtensionInfo(var0 = new GmStreamReader(new ByteArrayInputStream(var1)), true);
-      GmFileUtils.writeFileRangeWithExt(getSourceFile(), var1, 0, var0.getPosition(), ".ged");
-      GmFileUtils.extractDeflatedFiles(getSourceFile(), var0, var2);
+      GmStreamReader reader = new GmStreamReader(getSourceFile());
+      reader.skip(8L);
+      reader.setDecryptionVersion(reader.readInt(), false);
+      byte[] decrypted = GmFileUtils.readAllBytes(reader);
+      decrypted[0] = -68;
+      decrypted[4] = 1;
+      GmStreamReader memReader = new GmStreamReader(new ByteArrayInputStream(decrypted));
+      String[] fileNames = GmFileUtils.readExeExtensionInfo(memReader, true);
+      GmFileUtils.writeFileRangeWithExt(getSourceFile(), decrypted, 0, memReader.getPosition(), ".ged");
+      GmFileUtils.extractDeflatedFiles(getSourceFile(), memReader, fileNames);
    }
 
    // $VF: renamed from: a (java.lang.String) void
-   static void showError(final String var0) {
+   static void showError(final String message) {
       SwingUtilities.invokeLater(new Runnable() {
          // $VF: renamed from: run () void
          @Override
          public void run() {
-            JOptionPane.showMessageDialog(GmDecompiler.mainFrame, var0, "Error", 0);
+            JOptionPane.showMessageDialog(GmDecompiler.mainFrame, message, "Error", 0);
          }
       });
    }
 
-   public static void main(String[] var0) throws IOException {
+   public static void main(String[] args) throws IOException {
       System.out
          .println(
             "\n################################################\n#                                              #\n#        ## #   #    ## ### ### ##  ###        #\n#       # # #   #   # #  #  # # # #  #         #\n#       ### #   #   ###  #  # # ##   #         #\n#       # # ### ### # #  #  ### # # ###        #\n#                                              #\n# Obfuscation by Allatori Obfuscator v2.3 DEMO #\n#                                              #\n#           http://www.allatori.com            #\n#                                              #\n################################################\n"
          );
       System.setOut(originalOut);
-      Preferences var1 = Preferences.userRoot().node("gmdecompiler");
-      if ("0".equals(var1.get("hasAccepted", "0"))) {
+      Preferences prefs = Preferences.userRoot().node("gmdecompiler");
+      if ("0".equals(prefs.get("hasAccepted", "0"))) {
          showLicensePrompt();
       }
 
-      var1.put("hasAccepted", "1");
-      JPanel var2 = new JPanel();
-      GroupLayout var3 = new GroupLayout(var2);
-      var2.setLayout(var3);
-      var3.setAutoCreateGaps(true);
-      var3.setAutoCreateContainerGaps(true);
+      prefs.put("hasAccepted", "1");
+      JPanel mainPanel = new JPanel();
+      GroupLayout mainLayout = new GroupLayout(mainPanel);
+      mainPanel.setLayout(mainLayout);
+      mainLayout.setAutoCreateGaps(true);
+      mainLayout.setAutoCreateContainerGaps(true);
       aboutButton = new JButton("License");
       aboutButton.addActionListener(uiActionListener);
       helpButton = new JButton("About");
@@ -281,22 +281,18 @@ public class GmDecompiler {
       loadButton.addActionListener(uiActionListener);
       loadInstantPlayButton = new JButton("Load Instant Play");
       loadInstantPlayButton.addActionListener(uiActionListener);
-      JLabel var4 = new JLabel("Target:");
+      JLabel targetLabel = new JLabel("Target:");
       sourceField = new JTextField();
-      JLabel var5 = new JLabel("Type:");
+      JLabel typeLabel = new JLabel("Type:");
       typeCombo = new JComboBox();
-      String[] var9;
-      int var8 = (var9 = FILE_TYPES[0]).length;
 
-      int var7;
-      for (int var10000 = var7 = 0; var10000 < var8; var10000 = ++var7) {
-         String var6 = var9[var7];
-         typeCombo.addItem(var6);
+      for (String fileType : FILE_TYPES[0]) {
+         typeCombo.addItem(fileType);
       }
 
       typeCombo.setSelectedIndex(-1);
       typeCombo.addActionListener(uiActionListener);
-      JLabel var16 = new JLabel("Exe Version: ");
+      JLabel versionLabel = new JLabel("Exe Version: ");
       exeVersionCombo = new JComboBox();
       exeVersionCombo.addItem("5.3A");
       exeVersionCombo.addItem("6.0/6.1");
@@ -305,13 +301,13 @@ public class GmDecompiler {
       exeVersionCombo.setEnabled(false);
       processButton = new JButton("Process");
       processButton.addActionListener(uiActionListener);
-      var3.setHorizontalGroup(
-         var3.createParallelGroup()
+      mainLayout.setHorizontalGroup(
+         mainLayout.createParallelGroup()
             .addGroup(
-               var3.createSequentialGroup()
-                  .addGroup(var3.createParallelGroup(Alignment.TRAILING).addComponent(var4).addComponent(var5).addComponent(var16))
+               mainLayout.createSequentialGroup()
+                  .addGroup(mainLayout.createParallelGroup(Alignment.TRAILING).addComponent(targetLabel).addComponent(typeLabel).addComponent(versionLabel))
                   .addGroup(
-                     var3.createParallelGroup()
+                     mainLayout.createParallelGroup()
                         .addComponent(sourceField, -1, 150, Integer.MAX_VALUE)
                         .addComponent(typeCombo, -2, -2, -2)
                         .addComponent(exeVersionCombo, -2, -2, -2)
@@ -320,84 +316,79 @@ public class GmDecompiler {
             )
             .addComponent(processButton, -1, -1, -1)
       );
-      var3.setVerticalGroup(
-         var3.createSequentialGroup()
-            .addGroup(var3.createParallelGroup().addComponent(var4).addComponent(sourceField, -2, -2, -2).addComponent(loadButton))
+      mainLayout.setVerticalGroup(
+         mainLayout.createSequentialGroup()
+            .addGroup(mainLayout.createParallelGroup().addComponent(targetLabel).addComponent(sourceField, -2, -2, -2).addComponent(loadButton))
             .addGap(15)
-            .addGroup(var3.createParallelGroup().addComponent(var5).addComponent(typeCombo, -2, -2, -2))
-            .addGroup(var3.createParallelGroup().addComponent(var16).addComponent(exeVersionCombo, -2, -2, -2))
+            .addGroup(mainLayout.createParallelGroup().addComponent(typeLabel).addComponent(typeCombo, -2, -2, -2))
+            .addGroup(mainLayout.createParallelGroup().addComponent(versionLabel).addComponent(exeVersionCombo, -2, -2, -2))
             .addGap(0, 10, Integer.MAX_VALUE)
             .addComponent(processButton)
       );
       tabbedPane = new JTabbedPane();
-      tabbedPane.addTab("Main", null, var2);
-      JPanel var17 = new JPanel();
-      GroupLayout var18 = new GroupLayout(var17);
-      var17.setLayout(var18);
-      var18.setAutoCreateGaps(true);
-      var18.setAutoCreateContainerGaps(true);
-      File[] var19 = new File(FileSystemView.getFileSystemView().getDefaultDirectory().getAbsolutePath() + "/YoYoGames").listFiles();
-      ArrayList var10 = new ArrayList();
-      if (var19 != null) {
-         File[] var14 = var19;
-         int var13 = var19.length;
-
-         int var12;
-         for (int var24 = var12 = 0; var24 < var13; var24 = ++var12) {
-            File var11;
-            File[] var15;
-            if ((var15 = (var11 = var14[var12]).listFiles(new FilenameFilter() {
+      tabbedPane.addTab("Main", null, mainPanel);
+      JPanel instantPanel = new JPanel();
+      GroupLayout instantLayout = new GroupLayout(instantPanel);
+      instantPanel.setLayout(instantLayout);
+      instantLayout.setAutoCreateGaps(true);
+      instantLayout.setAutoCreateContainerGaps(true);
+      File[] yoyoDirs = new File(FileSystemView.getFileSystemView().getDefaultDirectory().getAbsolutePath() + "/YoYoGames").listFiles();
+      ArrayList detectedGames = new ArrayList();
+      if (yoyoDirs != null) {
+         for (File gameDir : yoyoDirs) {
+            File[] matches = gameDir.listFiles(new FilenameFilter() {
                @Override
-               public boolean accept(File var1, String var2x) {
-                  return var2x.endsWith("g61") || var2x.endsWith("g70");
+               public boolean accept(File dir, String name) {
+                  return name.endsWith("g61") || name.endsWith("g70");
                }
-            })) != null && var15.length > 0) {
-               var10.add(new DetectedGame(var15[0]));
+            });
+            if (matches != null && matches.length > 0) {
+               detectedGames.add(new DetectedGame(matches[0]));
             }
          }
       }
 
-      JLabel var20 = new JLabel("Detected Games:");
-      gameList = new JList<>(var10.toArray());
+      JLabel gamesLabel = new JLabel("Detected Games:");
+      gameList = new JList<>(detectedGames.toArray());
       gameList.setSelectionMode(0);
-      JLabel var21 = new JLabel("Output to:");
+      JLabel outputLabel = new JLabel("Output to:");
       targetField = new JTextField();
       browseButton = new JButton("Browse");
       browseButton.addActionListener(uiActionListener);
       decompileButton = new JButton("Decompile");
       decompileButton.addActionListener(uiActionListener);
-      JScrollPane var22 = new JScrollPane(gameList);
-      var18.setHorizontalGroup(
-         var18.createParallelGroup()
-            .addComponent(var20)
-            .addComponent(var22)
-            .addGroup(var18.createSequentialGroup().addComponent(var21).addComponent(targetField, -1, 150, Integer.MAX_VALUE).addComponent(browseButton))
+      JScrollPane gameListScroll = new JScrollPane(gameList);
+      instantLayout.setHorizontalGroup(
+         instantLayout.createParallelGroup()
+            .addComponent(gamesLabel)
+            .addComponent(gameListScroll)
+            .addGroup(instantLayout.createSequentialGroup().addComponent(outputLabel).addComponent(targetField, -1, 150, Integer.MAX_VALUE).addComponent(browseButton))
             .addComponent(decompileButton)
       );
-      var18.setVerticalGroup(
-         var18.createSequentialGroup()
-            .addComponent(var20)
-            .addComponent(var22)
+      instantLayout.setVerticalGroup(
+         instantLayout.createSequentialGroup()
+            .addComponent(gamesLabel)
+            .addComponent(gameListScroll)
             .addGap(10)
-            .addGroup(var18.createParallelGroup().addComponent(var21).addComponent(targetField, -2, -2, -2).addComponent(browseButton))
+            .addGroup(instantLayout.createParallelGroup().addComponent(outputLabel).addComponent(targetField, -2, -2, -2).addComponent(browseButton))
             .addGap(15, 15, Integer.MAX_VALUE)
             .addComponent(decompileButton)
       );
-      tabbedPane.addTab("Instant Play", null, var17);
+      tabbedPane.addTab("Instant Play", null, instantPanel);
       mainFrame = new JFrame("GM Decompiler v" + VERSION);
       mainFrame.setDefaultCloseOperation(3);
-      GroupLayout var23;
-      (var23 = new GroupLayout(mainFrame.getContentPane())).setAutoCreateGaps(true);
-      var23.setAutoCreateContainerGaps(true);
-      mainFrame.setLayout(var23);
-      var23.setHorizontalGroup(
-         var23.createParallelGroup()
-            .addGroup(var23.createSequentialGroup().addComponent(aboutButton).addComponent(helpButton))
+      GroupLayout rootLayout = new GroupLayout(mainFrame.getContentPane());
+      rootLayout.setAutoCreateGaps(true);
+      rootLayout.setAutoCreateContainerGaps(true);
+      mainFrame.setLayout(rootLayout);
+      rootLayout.setHorizontalGroup(
+         rootLayout.createParallelGroup()
+            .addGroup(rootLayout.createSequentialGroup().addComponent(aboutButton).addComponent(helpButton))
             .addComponent(tabbedPane, -1, -2, Integer.MAX_VALUE)
       );
-      var23.setVerticalGroup(
-         var23.createSequentialGroup()
-            .addGroup(var23.createParallelGroup().addComponent(aboutButton).addComponent(helpButton))
+      rootLayout.setVerticalGroup(
+         rootLayout.createSequentialGroup()
+            .addGroup(rootLayout.createParallelGroup().addComponent(aboutButton).addComponent(helpButton))
             .addComponent(tabbedPane, -1, -2, Integer.MAX_VALUE)
       );
       mainFrame.pack();
@@ -409,28 +400,28 @@ public class GmDecompiler {
    // $VF: renamed from: C () void
    static void decompileGameData() throws IOException, DataFormatException {
       progressDialog.update(-1, "Decrypting");
-      File var0;
-      if (!(var0 = GmFileUtils.replaceExtension(getSourceFile(), ".ged")).exists()) {
+      File gedFile = GmFileUtils.replaceExtension(getSourceFile(), ".ged");
+      if (!gedFile.exists()) {
          throw new IOException(
             "Can't find the ged file. Make sure that for <name>.dat,\nthere is <name>.ged in the same folder."
          );
       }
 
-      GmStreamReader var1;
-      String[] var2 = GmFileUtils.readExeExtensionInfo(var1 = new GmStreamReader(var0), false);
-      var1.close();
-      ByteArrayOutputStream var3 = new ByteArrayOutputStream();
-      BinaryWriter var4 = new BinaryWriter(var3);
-      GmFileUtils.copyWithDecryption(new GmStreamReader(getSourceFile()), var4, 0, false, false);
-      var4.flush();
-      var1 = new GmStreamReader(new ByteArrayInputStream(var3.toByteArray()));
-      GmFileUtils.extractDeflatedFiles(getSourceFile(), var1, var2);
+      GmStreamReader gedReader = new GmStreamReader(gedFile);
+      String[] fileNames = GmFileUtils.readExeExtensionInfo(gedReader, false);
+      gedReader.close();
+      ByteArrayOutputStream decryptedBuffer = new ByteArrayOutputStream();
+      BinaryWriter bufferWriter = new BinaryWriter(decryptedBuffer);
+      GmFileUtils.copyWithDecryption(new GmStreamReader(getSourceFile()), bufferWriter, 0, false, false);
+      bufferWriter.flush();
+      GmStreamReader bufferReader = new GmStreamReader(new ByteArrayInputStream(decryptedBuffer.toByteArray()));
+      GmFileUtils.extractDeflatedFiles(getSourceFile(), bufferReader, fileNames);
    }
 
    // $VF: renamed from: c () void
    static void showLicensePrompt() {
-      String var0 = "Before you use this software you MUST agree to the following license:\n\nBEGIN LICENSE\n\nCopyright (C) 2008 Clam\n\nThis software is provided AS-IS and may\nonly be redistributed on the condition\nthat no modifications are made to the\noriginal package.\nNo warranty, support, responsibility or\naccountability - either express or implied -\nis provided for any direct or indirect loss,\nharm, or damage caused as a result of using\nthis software. This includes any license\nviolations of other software that a user\nmay commit by using this software.\n\nEND LICENSE\n\nDo you agree to the terms and conditions in this license?";
-      if (JOptionPane.showConfirmDialog(mainFrame, var0, "About", 0) == 1) {
+      String licenseText = "Before you use this software you MUST agree to the following license:\n\nBEGIN LICENSE\n\nCopyright (C) 2008 Clam\n\nThis software is provided AS-IS and may\nonly be redistributed on the condition\nthat no modifications are made to the\noriginal package.\nNo warranty, support, responsibility or\naccountability - either express or implied -\nis provided for any direct or indirect loss,\nharm, or damage caused as a result of using\nthis software. This includes any license\nviolations of other software that a user\nmay commit by using this software.\n\nEND LICENSE\n\nDo you agree to the terms and conditions in this license?";
+      if (JOptionPane.showConfirmDialog(mainFrame, licenseText, "About", 0) == 1) {
          System.exit(0);
       }
    }
@@ -444,25 +435,24 @@ public class GmDecompiler {
    static void onBrowse() {
       if (sourceChooser.showOpenDialog(mainFrame) == 0) {
          if (sourceChooser.getSelectedFile() != null && sourceChooser.getSelectedFile().exists()) {
-            String var0 = sourceChooser.getSelectedFile().getAbsolutePath();
-            sourceField.setText(var0);
-            String var1 = var0.substring(var0.length() - 3);
+            String path = sourceChooser.getSelectedFile().getAbsolutePath();
+            sourceField.setText(path);
+            String extension = path.substring(path.length() - 3);
 
-            int var2;
-            for (int var10000 = var2 = 0; var10000 < FILE_TYPES[0].length; var10000 = ++var2) {
-               if (FILE_TYPES[0][var2].equals(var1)) {
-                  typeCombo.setSelectedIndex(var2);
+            for (int i = 0; i < FILE_TYPES[0].length; i++) {
+               if (FILE_TYPES[0][i].equals(extension)) {
+                  typeCombo.setSelectedIndex(i);
                   break;
                }
 
-               if (var2 == FILE_TYPES[0].length - 1) {
+               if (i == FILE_TYPES[0].length - 1) {
                   typeCombo.setSelectedIndex(-1);
                }
             }
 
-            boolean var3 = var1.equals("exe");
-            exeVersionCombo.setEnabled(var3);
-            if (var3) {
+            boolean isExe = extension.equals("exe");
+            exeVersionCombo.setEnabled(isExe);
+            if (isExe) {
                autoDetectExeVersion();
             }
          }
@@ -472,51 +462,50 @@ public class GmDecompiler {
    // $VF: renamed from: A () void
    static void decompileToGm7() throws IOException {
       progressDialog.update(-1, "Decrypting");
-      GmStreamReader var0 = new GmStreamReader(getSourceFile());
-      BinaryWriter var1 = new BinaryWriter(GmFileUtils.replaceExtension(getSourceFile(), ".gm7"));
-      GmFileUtils.copyWithDecryption(var0, var1, 8, true, true);
-      var0.close();
-      var1.close();
+      GmStreamReader reader = new GmStreamReader(getSourceFile());
+      BinaryWriter writer = new BinaryWriter(GmFileUtils.replaceExtension(getSourceFile(), ".gm7"));
+      GmFileUtils.copyWithDecryption(reader, writer, 8, true, true);
+      reader.close();
+      writer.close();
    }
 
    // $VF: renamed from: a () void
    static void autoDetectExeVersion() {
-      GmStreamReader var0 = null;
+      GmStreamReader reader = null;
 
       try {
-         (var0 = new GmStreamReader(getSourceFile())).mark(Integer.MAX_VALUE);
-         int var1 = var0.read();
-         var0.reset();
-         int var10000 = var1;
+         reader = new GmStreamReader(getSourceFile());
+         reader.mark(Integer.MAX_VALUE);
+         int b = reader.read();
+         reader.reset();
 
-         while (var10000 != -1) {
-            if (var0.readInt() == 1234321) {
-               int var3 = var0.readInt();
-               int var4 = Arrays.binarySearch(EXE_MAGIC_NUMBERS, var3);
-               if (var4 >= 0) {
-                  exeVersionCombo.setSelectedIndex(var4);
+         while (b != -1) {
+            if (reader.readInt() == 1234321) {
+               int version = reader.readInt();
+               int versionIdx = Arrays.binarySearch(EXE_MAGIC_NUMBERS, version);
+               if (versionIdx >= 0) {
+                  exeVersionCombo.setSelectedIndex(versionIdx);
                   return;
                }
             }
 
-            var0.reset();
-            var1 = var0.read();
-            var0.mark(Integer.MAX_VALUE);
-            var10000 = var1;
+            reader.reset();
+            b = reader.read();
+            reader.mark(Integer.MAX_VALUE);
          }
 
          exeVersionCombo.setSelectedIndex(-1);
-      } catch (IOException var14) {
+      } catch (IOException ex) {
          typeCombo.setSelectedIndex(-1);
          exeVersionCombo.setSelectedIndex(-1);
       } finally {
          try {
-            if (var0 != null) {
-               var0.close();
+            if (reader != null) {
+               reader.close();
             }
-         } catch (IOException var13) {
-            showError(var13.getMessage());
-            var13.printStackTrace();
+         } catch (IOException closeEx) {
+            showError(closeEx.getMessage());
+            closeEx.printStackTrace();
          }
       }
    }

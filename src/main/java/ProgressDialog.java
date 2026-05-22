@@ -28,19 +28,19 @@ public class ProgressDialog extends JDialog {
       this.progressBar.setAlignmentX(0.5F);
       this.progressBar.setAlignmentY(0.5F);
       this.setLayout(new BoxLayout(this.getContentPane(), 1));
-      JLabel var1 = new JLabel(" ");
-      JPanel var2;
-      (var2 = new JPanel(new FlowLayout())).add(var1);
-      var2.add(this.progressBar);
-      var2.add(var1);
-      this.add(var2);
-      JButton var3 = new JButton("Cancel");
-      this.add(var1);
-      var3.setAlignmentX(0.5F);
-      var3.setAlignmentY(0.5F);
-      var3.addActionListener(this.listener);
-      this.add(var3);
-      this.add(var1);
+      JLabel spacer = new JLabel(" ");
+      JPanel barPanel = new JPanel(new FlowLayout());
+      barPanel.add(spacer);
+      barPanel.add(this.progressBar);
+      barPanel.add(spacer);
+      this.add(barPanel);
+      JButton cancelButton = new JButton("Cancel");
+      this.add(spacer);
+      cancelButton.setAlignmentX(0.5F);
+      cancelButton.setAlignmentY(0.5F);
+      cancelButton.addActionListener(this.listener);
+      this.add(cancelButton);
+      this.add(spacer);
       this.pack();
       this.setResizable(false);
    }
@@ -58,18 +58,18 @@ public class ProgressDialog extends JDialog {
    }
 
    // $VF: renamed from: a (int, java.lang.String) void
-   public void update(final int var1, final String var2) {
+   public void update(final int percent, final String message) {
       SwingUtilities.invokeLater(new Runnable() {
          // $VF: renamed from: run () void
          @Override
          public void run() {
-            if (var1 >= 0 && var1 <= 100) {
-               ProgressDialog.this.progressBar.setValue(var1);
+            if (percent >= 0 && percent <= 100) {
+               ProgressDialog.this.progressBar.setValue(percent);
             } else {
                ProgressDialog.this.progressBar.setIndeterminate(true);
             }
 
-            ProgressDialog.this.progressBar.setString(var2);
+            ProgressDialog.this.progressBar.setString(message);
          }
       });
    }

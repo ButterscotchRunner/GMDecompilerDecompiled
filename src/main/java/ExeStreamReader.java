@@ -5,44 +5,43 @@ import java.io.InputStream;
 
 // $VF: renamed from: i
 public class ExeStreamReader extends GmStreamReader {
-   public ExeStreamReader(File var1) throws FileNotFoundException {
-      super(var1);
+   public ExeStreamReader(File file) throws FileNotFoundException {
+      super(file);
    }
 
-   public ExeStreamReader(String var1) throws FileNotFoundException {
-      super(var1);
+   public ExeStreamReader(String path) throws FileNotFoundException {
+      super(path);
    }
 
-   public ExeStreamReader(InputStream var1) {
-      super(var1);
+   public ExeStreamReader(InputStream in) {
+      super(in);
    }
 
    @Override
    public int read() throws IOException {
-      int var1;
-      if ((var1 = this.bufferedStream.read()) == -1) {
+      int b = this.bufferedStream.read();
+      if (b == -1) {
          throw new IOException("Unexpected end of file");
       }
 
-      var1 = var1 + this.position & 0xFF;
+      b = b + this.position & 0xFF;
       this.position++;
-      return var1;
+      return b;
    }
 
    @Override
-   public int read(byte[] var1, int var2, int var3) throws IOException {
-      int var4;
-      if ((var4 = this.bufferedStream.read(var1, var2, var3)) != var3) {
+   public int read(byte[] buffer, int offset, int length) throws IOException {
+      int actuallyRead = this.bufferedStream.read(buffer, offset, length);
+      if (actuallyRead != length) {
          throw new IOException("Unexpected end of file");
       }
 
-      int var5;
-      for (int var10000 = var5 = 0; var10000 < var4; var10000 = ++var5) {
-         int var7 = (var1[var2 + var5] & 255) + this.position + var5 & 0xFF;
-         var1[var2 + var5] = (byte)var7;
+      for (int i = 0; i < actuallyRead; i++) {
+         int decoded = (buffer[offset + i] & 255) + this.position + i & 0xFF;
+         buffer[offset + i] = (byte)decoded;
       }
 
-      this.position += var4;
-      return var4;
+      this.position += actuallyRead;
+      return actuallyRead;
    }
 }

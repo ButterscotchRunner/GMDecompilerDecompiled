@@ -18,12 +18,12 @@ class DetectedGame {
       return this.extension;
    }
 
-   public DetectedGame(File var1) {
-      this.file = var1;
-      String var2 = var1.getAbsolutePath();
-      this.baseName = var2.substring(var2.lastIndexOf(File.separatorChar) + 1, var2.lastIndexOf(46));
+   public DetectedGame(File file) {
+      this.file = file;
+      String path = file.getAbsolutePath();
+      this.baseName = path.substring(path.lastIndexOf(File.separatorChar) + 1, path.lastIndexOf('.'));
       this.sizeMb = this.file.length() / 1048576.0;
-      this.extension = var2.substring(var2.lastIndexOf(46) + 1);
+      this.extension = path.substring(path.lastIndexOf('.') + 1);
       if (this.extension.equals("g61")) {
          this.gmVersion = "GM6";
       } else {

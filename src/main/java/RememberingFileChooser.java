@@ -17,10 +17,10 @@ public class RememberingFileChooser extends JFileChooser {
       this.savePrefs();
    }
 
-   public RememberingFileChooser(String var1, String var2) {
-      this.prefsKey = var2;
-      this.prefs = Preferences.userRoot().node(var1);
-      this.setCurrentDirectory(new File(this.prefs.get(var2, this.getCurrentDirectory().getAbsolutePath())));
+   public RememberingFileChooser(String prefsNode, String prefsKey) {
+      this.prefsKey = prefsKey;
+      this.prefs = Preferences.userRoot().node(prefsNode);
+      this.setCurrentDirectory(new File(this.prefs.get(prefsKey, this.getCurrentDirectory().getAbsolutePath())));
    }
 
    // $VF: renamed from: a () void

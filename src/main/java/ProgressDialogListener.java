@@ -8,17 +8,17 @@ class ProgressDialogListener extends WindowAdapter implements ActionListener {
    private ProgressDialog dialog;
 
    @Override
-   public void actionPerformed(ActionEvent var1) {
+   public void actionPerformed(ActionEvent e) {
       GmDecompiler.workerThread.stop();
       this.dialog.dispose();
    }
 
    @Override
-   public void windowClosed(WindowEvent var1) {
+   public void windowClosed(WindowEvent e) {
       GmDecompiler.workerThread.stop();
    }
 
-   ProgressDialogListener(ProgressDialog var1, Object var2) {
-      this.dialog = var1;
+   ProgressDialogListener(ProgressDialog dialog, Object unused) {
+      this.dialog = dialog;
    }
 }

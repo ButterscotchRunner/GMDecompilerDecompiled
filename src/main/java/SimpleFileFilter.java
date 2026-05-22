@@ -9,18 +9,13 @@ class SimpleFileFilter extends FileFilter {
    String description;
 
    @Override
-   public boolean accept(File var1) {
-      if (var1.isDirectory()) {
+   public boolean accept(File file) {
+      if (file.isDirectory()) {
          return true;
       }
 
-      String[] var5 = this.extensions;
-      int var4 = this.extensions.length;
-
-      int var3;
-      for (int var10000 = var3 = 0; var10000 < var4; var10000 = ++var3) {
-         String var2 = var5[var3];
-         if (var1.getPath().endsWith(var2)) {
+      for (String ext : this.extensions) {
+         if (file.getPath().endsWith(ext)) {
             return true;
          }
       }
@@ -28,9 +23,9 @@ class SimpleFileFilter extends FileFilter {
       return false;
    }
 
-   SimpleFileFilter(String var1, String var2) {
-      this.extensions = new String[]{"." + var1};
-      this.description = var2;
+   SimpleFileFilter(String extension, String description) {
+      this.extensions = new String[]{"." + extension};
+      this.description = description;
    }
 
    @Override
@@ -38,14 +33,13 @@ class SimpleFileFilter extends FileFilter {
       return this.description;
    }
 
-   SimpleFileFilter(String[] var1, String var2) {
-      this.extensions = new String[var1.length];
+   SimpleFileFilter(String[] exts, String description) {
+      this.extensions = new String[exts.length];
 
-      int var3;
-      for (int var10000 = var3 = 0; var10000 < var1.length; var10000 = ++var3) {
-         this.extensions[var3] = "." + var1[var3];
+      for (int i = 0; i < exts.length; i++) {
+         this.extensions[i] = "." + exts[i];
       }
 
-      this.description = var2;
+      this.description = description;
    }
 }
