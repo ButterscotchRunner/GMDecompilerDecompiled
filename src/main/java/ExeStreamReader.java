@@ -20,29 +20,29 @@ public class ExeStreamReader extends GmStreamReader {
    @Override
    public int read() throws IOException {
       int var1;
-      if ((var1 = this.field_14.read()) == -1) {
+      if ((var1 = this.bufferedStream.read()) == -1) {
          throw new IOException("Unexpected end of file");
       }
 
-      var1 = var1 + this.field_15 & 0xFF;
-      this.field_15++;
+      var1 = var1 + this.position & 0xFF;
+      this.position++;
       return var1;
    }
 
    @Override
    public int read(byte[] var1, int var2, int var3) throws IOException {
       int var4;
-      if ((var4 = this.field_14.read(var1, var2, var3)) != var3) {
+      if ((var4 = this.bufferedStream.read(var1, var2, var3)) != var3) {
          throw new IOException("Unexpected end of file");
       }
 
       int var5;
       for (int var10000 = var5 = 0; var10000 < var4; var10000 = ++var5) {
-         int var7 = (var1[var2 + var5] & 255) + this.field_15 + var5 & 0xFF;
+         int var7 = (var1[var2 + var5] & 255) + this.position + var5 & 0xFF;
          var1[var2 + var5] = (byte)var7;
       }
 
-      this.field_15 += var4;
+      this.position += var4;
       return var4;
    }
 }

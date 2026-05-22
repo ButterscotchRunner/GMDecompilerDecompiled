@@ -5,32 +5,32 @@ import javax.swing.JFileChooser;
 // $VF: renamed from: c
 public class RememberingFileChooser extends JFileChooser {
    // $VF: renamed from: b java.util.prefs.Preferences
-   private Preferences field_52;
+   private Preferences prefs;
    // $VF: renamed from: A long
-   private static final long field_53 = 1L;
+   private static final long serialVersionUID_RFC = 1L;
    // $VF: renamed from: a java.lang.String
-   private String field_54;
+   private String prefsKey;
 
    @Override
    public void cancelSelection() {
       super.cancelSelection();
-      this.method_71();
+      this.savePrefs();
    }
 
    public RememberingFileChooser(String var1, String var2) {
-      this.field_54 = var2;
-      this.field_52 = Preferences.userRoot().node(var1);
-      this.setCurrentDirectory(new File(this.field_52.get(var2, this.getCurrentDirectory().getAbsolutePath())));
+      this.prefsKey = var2;
+      this.prefs = Preferences.userRoot().node(var1);
+      this.setCurrentDirectory(new File(this.prefs.get(var2, this.getCurrentDirectory().getAbsolutePath())));
    }
 
    // $VF: renamed from: a () void
-   private void method_71() {
-      this.field_52.put(this.field_54, this.getCurrentDirectory().getAbsolutePath());
+   private void savePrefs() {
+      this.prefs.put(this.prefsKey, this.getCurrentDirectory().getAbsolutePath());
    }
 
    @Override
    public void approveSelection() {
       super.approveSelection();
-      this.method_71();
+      this.savePrefs();
    }
 }

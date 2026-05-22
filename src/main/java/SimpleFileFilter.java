@@ -4,9 +4,9 @@ import javax.swing.filechooser.FileFilter;
 // $VF: renamed from: t
 class SimpleFileFilter extends FileFilter {
    // $VF: renamed from: A java.lang.String[]
-   String[] field_0;
+   String[] extensions;
    // $VF: renamed from: a java.lang.String
-   String field_1;
+   String description;
 
    @Override
    public boolean accept(File var1) {
@@ -14,8 +14,8 @@ class SimpleFileFilter extends FileFilter {
          return true;
       }
 
-      String[] var5 = this.field_0;
-      int var4 = this.field_0.length;
+      String[] var5 = this.extensions;
+      int var4 = this.extensions.length;
 
       int var3;
       for (int var10000 = var3 = 0; var10000 < var4; var10000 = ++var3) {
@@ -29,23 +29,23 @@ class SimpleFileFilter extends FileFilter {
    }
 
    SimpleFileFilter(String var1, String var2) {
-      this.field_0 = new String[]{"." + var1};
-      this.field_1 = var2;
+      this.extensions = new String[]{"." + var1};
+      this.description = var2;
    }
 
    @Override
    public String getDescription() {
-      return this.field_1;
+      return this.description;
    }
 
    SimpleFileFilter(String[] var1, String var2) {
-      this.field_0 = new String[var1.length];
+      this.extensions = new String[var1.length];
 
       int var3;
       for (int var10000 = var3 = 0; var10000 < var1.length; var10000 = ++var3) {
-         this.field_0[var3] = "." + var1[var3];
+         this.extensions[var3] = "." + var1[var3];
       }
 
-      this.field_1 = var2;
+      this.description = var2;
    }
 }

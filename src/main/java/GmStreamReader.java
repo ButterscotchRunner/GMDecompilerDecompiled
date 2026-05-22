@@ -14,32 +14,32 @@ import javax.imageio.ImageIO;
 // $VF: renamed from: h
 public class GmStreamReader extends InputStream {
    // $VF: renamed from: B java.io.BufferedInputStream
-   protected BufferedInputStream field_14;
+   protected BufferedInputStream bufferedStream;
    // $VF: renamed from: b int
-   protected int field_15;
+   protected int position;
    // $VF: renamed from: A boolean
-   protected boolean field_16;
+   protected boolean useOffset;
    // $VF: renamed from: a int[]
-   protected int[] field_17 = null;
+   protected int[] decryptionTable = null;
 
    // $VF: renamed from: f () java.awt.image.BufferedImage
-   public BufferedImage method_42() throws IOException, DataFormatException {
-      int var1 = this.method_44();
-      return ImageIO.read(new ByteArrayInputStream(this.method_48(var1)));
+   public BufferedImage readImage() throws IOException, DataFormatException {
+      int var1 = this.readInt();
+      return ImageIO.read(new ByteArrayInputStream(this.readDeflated(var1)));
    }
 
    // $VF: renamed from: a (int, boolean) void
-   public void method_43(int var1, boolean var2) {
-      this.field_16 = var2;
+   public void setDecryptionVersion(int var1, boolean var2) {
+      this.useOffset = var2;
       if (var1 >= 0) {
-         this.field_17 = GmFileUtils.method_84(var1)[1];
+         this.decryptionTable = GmFileUtils.buildPermutationTableGm7(var1)[1];
       } else {
-         this.field_17 = null;
+         this.decryptionTable = null;
       }
    }
 
    // $VF: renamed from: E () int
-   public int method_44() throws IOException {
+   public int readInt() throws IOException {
       int var1 = this.read();
       int var2 = this.read();
       int var3 = this.read();
@@ -48,34 +48,34 @@ public class GmStreamReader extends InputStream {
    }
 
    public GmStreamReader(InputStream var1) {
-      this.field_16 = false;
-      this.field_15 = 0;
-      this.field_14 = var1 instanceof BufferedInputStream ? (BufferedInputStream)var1 : new BufferedInputStream(var1);
+      this.useOffset = false;
+      this.position = 0;
+      this.bufferedStream = var1 instanceof BufferedInputStream ? (BufferedInputStream)var1 : new BufferedInputStream(var1);
    }
 
    // $VF: renamed from: a (int, int) boolean
-   public static boolean method_45(int var0, int var1) {
+   public static boolean hasFlag(int var0, int var1) {
       return (var0 & var1) == var1;
    }
 
    @Override
    public synchronized void mark(int var1) {
-      this.field_14.mark(var1);
+      this.bufferedStream.mark(var1);
    }
 
    // $VF: renamed from: e () java.io.InputStream
-   public InputStream method_46() {
-      return this.field_14;
+   public InputStream getInputStream() {
+      return this.bufferedStream;
    }
 
    // $VF: renamed from: a (int[], boolean) void
-   public void method_47(int[] var1, boolean var2) {
-      this.field_17 = var1;
-      this.field_16 = var2;
+   public void setDecryptionTable(int[] var1, boolean var2) {
+      this.decryptionTable = var1;
+      this.useOffset = var2;
    }
 
    // $VF: renamed from: a (int) byte[]
-   public byte[] method_48(int var1) throws IOException, DataFormatException {
+   public byte[] readDeflated(int var1) throws IOException, DataFormatException {
       Inflater var2 = new Inflater();
       byte[] var3 = new byte[var1];
       this.read(var3, 0, var1);
@@ -97,12 +97,12 @@ public class GmStreamReader extends InputStream {
    }
 
    // $VF: renamed from: D () boolean
-   public boolean method_49() throws IOException {
-      return this.method_44() != 0;
+   public boolean readBool() throws IOException {
+      return this.readInt() != 0;
    }
 
    // $VF: renamed from: d () int
-   public int method_50() throws IOException {
+   public int read3ByteInt() throws IOException {
       int var1 = this.read();
       int var2 = this.read();
       int var3 = this.read();
@@ -111,19 +111,19 @@ public class GmStreamReader extends InputStream {
 
    @Override
    public synchronized void reset() throws IOException {
-      this.field_14.reset();
+      this.bufferedStream.reset();
    }
 
    @Override
    public long skip(long var1) throws IOException {
       long var3;
-      long var10000 = var3 = this.field_14.skip(var1);
+      long var10000 = var3 = this.bufferedStream.skip(var1);
 
       while (var10000 < var1) {
-         var10000 = var3 += this.field_14.skip(var1 - var3);
+         var10000 = var3 += this.bufferedStream.skip(var1 - var3);
       }
 
-      this.field_15 += (int)var1;
+      this.position += (int)var1;
       return var3;
    }
 
@@ -133,8 +133,8 @@ public class GmStreamReader extends InputStream {
    }
 
    // $VF: renamed from: C () java.io.BufferedInputStream
-   public BufferedInputStream method_51() {
-      return this.field_14;
+   public BufferedInputStream getBufferedInputStream() {
+      return this.bufferedStream;
    }
 
    @Override
@@ -143,7 +143,7 @@ public class GmStreamReader extends InputStream {
    }
 
    // $VF: renamed from: c () int
-   public int method_52() throws IOException {
+   public int readShort() throws IOException {
       int var1 = this.read();
       int var2 = this.read();
       return var1 | var2 << 8;
@@ -152,40 +152,40 @@ public class GmStreamReader extends InputStream {
    @Override
    public int read() throws IOException {
       int var1;
-      if ((var1 = this.field_14.read()) == -1) {
+      if ((var1 = this.bufferedStream.read()) == -1) {
          throw new IOException("Unexpected end of file");
       }
 
-      if (this.field_17 != null) {
-         var1 = this.field_17[var1] - (this.field_16 ? this.field_15 : 0) & 0xFF;
+      if (this.decryptionTable != null) {
+         var1 = this.decryptionTable[var1] - (this.useOffset ? this.position : 0) & 0xFF;
       }
 
-      this.field_15++;
+      this.position++;
       return var1;
    }
 
    @Override
    public int read(byte[] var1, int var2, int var3) throws IOException {
       int var4;
-      if ((var4 = this.field_14.read(var1, var2, var3)) != var3) {
+      if ((var4 = this.bufferedStream.read(var1, var2, var3)) != var3) {
          throw new IOException("Unexpected end of file");
       }
 
       int var5;
-      if (this.field_17 != null) {
+      if (this.decryptionTable != null) {
          for (int var10000 = var5 = 0; var10000 < var4; var10000 = ++var5) {
             int var6 = var1[var2 + var5] & 255;
-            int var7 = this.field_17[var6] - (this.field_16 ? this.field_15 - var5 : 0) & 0xFF;
+            int var7 = this.decryptionTable[var6] - (this.useOffset ? this.position - var5 : 0) & 0xFF;
             var1[var2 + var5] = (byte)var7;
          }
       }
 
-      this.field_15 += var4;
+      this.position += var4;
       return var4;
    }
 
    // $VF: renamed from: B () java.lang.String
-   public String method_53() throws IOException {
+   public String readByteString() throws IOException {
       byte[] var1 = new byte[this.read()];
       if (this.read(var1) < var1.length) {
          throw new IOException("Unexpected end of file");
@@ -196,24 +196,24 @@ public class GmStreamReader extends InputStream {
 
    @Override
    public void close() throws IOException {
-      this.field_14.close();
+      this.bufferedStream.close();
    }
 
    public GmStreamReader(File var1) throws FileNotFoundException {
-      this.field_16 = false;
-      this.field_15 = 0;
-      this.field_14 = new BufferedInputStream(new FileInputStream(var1));
+      this.useOffset = false;
+      this.position = 0;
+      this.bufferedStream = new BufferedInputStream(new FileInputStream(var1));
    }
 
    public GmStreamReader(String var1) throws FileNotFoundException {
-      this.field_16 = false;
-      this.field_15 = 0;
-      this.field_14 = new BufferedInputStream(new FileInputStream(var1));
+      this.useOffset = false;
+      this.position = 0;
+      this.bufferedStream = new BufferedInputStream(new FileInputStream(var1));
    }
 
    // $VF: renamed from: b () java.lang.String
-   public String method_54() throws IOException {
-      byte[] var2 = new byte[this.method_44()];
+   public String readString() throws IOException {
+      byte[] var2 = new byte[this.readInt()];
       long var3 = this.read(var2);
       if (var3 < var2.length) {
          throw new IOException("Unexpected end of file");
@@ -223,7 +223,7 @@ public class GmStreamReader extends InputStream {
    }
 
    // $VF: renamed from: A () double
-   public double method_55() throws IOException {
+   public double readDouble() throws IOException {
       int var1 = this.read();
       int var2 = this.read();
       int var3 = this.read();
@@ -238,7 +238,7 @@ public class GmStreamReader extends InputStream {
    }
 
    // $VF: renamed from: a () int
-   public int method_56() {
-      return this.field_15;
+   public int getPosition() {
+      return this.position;
    }
 }

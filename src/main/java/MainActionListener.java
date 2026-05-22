@@ -8,9 +8,9 @@ import javax.swing.SwingUtilities;
 class MainActionListener implements ActionListener {
    @Override
    public void actionPerformed(ActionEvent var1) {
-      if (var1.getSource() == GmDecompiler.field_29) {
+      if (var1.getSource() == GmDecompiler.helpButton) {
          String var2 = "GM Decompiler v"
-            + GmDecompiler.field_28
+            + GmDecompiler.VERSION
             + "\n\n"
             + "This major update contains:\n"
             + "- Support for decompiling Instant Play games\n"
@@ -38,18 +38,18 @@ class MainActionListener implements ActionListener {
             + "of the gmk decryption scheme led to its\n"
             + "testing on executables and hence the making\n"
             + "of this tool.";
-         JOptionPane.showMessageDialog(GmDecompiler.field_30, var2, "About", 1);
-      } else if (var1.getSource() == GmDecompiler.field_21) {
-         GmDecompiler.method_64();
-      } else if (var1.getSource() == GmDecompiler.field_23) {
-         GmDecompiler.method_66();
-      } else if (var1.getSource() == GmDecompiler.field_38) {
-         GmDecompiler.field_36 = new ProgressDialog();
-         GmDecompiler.field_22 = new Thread() {
+         JOptionPane.showMessageDialog(GmDecompiler.mainFrame, var2, "About", 1);
+      } else if (var1.getSource() == GmDecompiler.aboutButton) {
+         GmDecompiler.showLicensePrompt();
+      } else if (var1.getSource() == GmDecompiler.loadButton) {
+         GmDecompiler.onBrowse();
+      } else if (var1.getSource() == GmDecompiler.processButton) {
+         GmDecompiler.progressDialog = new ProgressDialog();
+         GmDecompiler.workerThread = new Thread() {
             // $VF: renamed from: run () void
             @Override
             public void run() {
-               GmDecompiler.method_57();
+               GmDecompiler.onProcess();
             }
 
             @Override
@@ -58,56 +58,56 @@ class MainActionListener implements ActionListener {
                super.interrupt();
             }
          };
-         GmDecompiler.field_22.start();
-      } else if (var1.getSource() == GmDecompiler.field_33) {
-         GmDecompiler.field_27.setEnabled(GmDecompiler.field_33.getSelectedIndex() == GmDecompiler.field_35[0].length - 1);
-      } else if (var1.getSource() == GmDecompiler.field_41) {
-         if (GmDecompiler.field_19.getSelectedIndex() == -1) {
-            GmDecompiler.method_62("Choose a game first");
+         GmDecompiler.workerThread.start();
+      } else if (var1.getSource() == GmDecompiler.typeCombo) {
+         GmDecompiler.exeVersionCombo.setEnabled(GmDecompiler.typeCombo.getSelectedIndex() == GmDecompiler.FILE_TYPES[0].length - 1);
+      } else if (var1.getSource() == GmDecompiler.browseButton) {
+         if (GmDecompiler.gameList.getSelectedIndex() == -1) {
+            GmDecompiler.showError("Choose a game first");
          } else {
             String var4;
-            if (((DetectedGame)GmDecompiler.field_19.getSelectedValue()).method_27().equals("g61")) {
+            if (((DetectedGame)GmDecompiler.gameList.getSelectedValue()).getExtension().equals("g61")) {
                var4 = ".gm6";
-               GmDecompiler.field_20.setFileFilter(GmDecompiler.field_26);
+               GmDecompiler.targetChooser.setFileFilter(GmDecompiler.gmFileFilter);
             } else {
                var4 = ".gmk";
-               GmDecompiler.field_20.setFileFilter(GmDecompiler.field_37);
+               GmDecompiler.targetChooser.setFileFilter(GmDecompiler.gmExtFilter);
             }
 
-            if (GmDecompiler.field_20.showSaveDialog(GmDecompiler.field_30) == 0) {
-               if (GmDecompiler.field_20.getSelectedFile() != null) {
-                  String var5 = GmDecompiler.field_20.getSelectedFile().getAbsolutePath();
+            if (GmDecompiler.targetChooser.showSaveDialog(GmDecompiler.mainFrame) == 0) {
+               if (GmDecompiler.targetChooser.getSelectedFile() != null) {
+                  String var5 = GmDecompiler.targetChooser.getSelectedFile().getAbsolutePath();
                   if (!var5.endsWith(var4)) {
                      var5 = var5 + var4;
                   }
 
-                  GmDecompiler.field_40.setText(var5);
+                  GmDecompiler.targetField.setText(var5);
                }
             }
          }
-      } else if (var1.getSource() == GmDecompiler.field_34) {
-         GmDecompiler.field_36 = new ProgressDialog();
-         GmDecompiler.field_22 = new Thread() {
+      } else if (var1.getSource() == GmDecompiler.decompileButton) {
+         GmDecompiler.progressDialog = new ProgressDialog();
+         GmDecompiler.workerThread = new Thread() {
             // $VF: renamed from: run () void
             @Override
             public void run() {
-               if (GmDecompiler.field_19.getSelectedIndex() == -1) {
-                  GmDecompiler.method_62("Choose a game first");
+               if (GmDecompiler.gameList.getSelectedIndex() == -1) {
+                  GmDecompiler.showError("Choose a game first");
                } else {
-                  final DetectedGame var2 = (DetectedGame)GmDecompiler.field_19.getSelectedValue();
+                  final DetectedGame var2 = (DetectedGame)GmDecompiler.gameList.getSelectedValue();
 
                   try {
-                     GmDecompiler.field_36.method_69();
-                     if (var2.method_27().equals("g61")) {
-                        GmDecompiler.method_59(var2.field_5, new File(GmDecompiler.field_40.getText()));
+                     GmDecompiler.progressDialog.show();
+                     if (var2.getExtension().equals("g61")) {
+                        GmDecompiler.exeToGm6(var2.file, new File(GmDecompiler.targetField.getText()));
                      } else {
-                        GmDecompiler.method_58(var2.field_5, new File(GmDecompiler.field_40.getText()));
+                        GmDecompiler.exeToGmk(var2.file, new File(GmDecompiler.targetField.getText()));
                      }
 
-                     GmDecompiler.field_36.dispose();
+                     GmDecompiler.progressDialog.dispose();
                   } catch (Exception var4) {
-                     GmDecompiler.method_62(var4.getMessage());
-                     GmDecompiler.field_36.dispose();
+                     GmDecompiler.showError(var4.getMessage());
+                     GmDecompiler.progressDialog.dispose();
                      var4.printStackTrace();
                      return;
                   }
@@ -118,9 +118,9 @@ class MainActionListener implements ActionListener {
                         @Override
                         public void run() {
                            JOptionPane.showMessageDialog(
-                              GmDecompiler.field_30,
+                              GmDecompiler.mainFrame,
                               "Game successfully decompiled.\nYou'll need to get the other files from:\n"
-                                 + GmFileUtils.method_73(var2.field_5).getAbsolutePath()
+                                 + GmFileUtils.parentDir(var2.file).getAbsolutePath()
                            );
                         }
                      }
@@ -128,7 +128,7 @@ class MainActionListener implements ActionListener {
                }
             }
          };
-         GmDecompiler.field_22.start();
+         GmDecompiler.workerThread.start();
       }
    }
 }

@@ -3,36 +3,36 @@ import java.io.File;
 // $VF: renamed from: o
 class DetectedGame {
    // $VF: renamed from: c double
-   double field_4;
+   double sizeMb;
    // $VF: renamed from: B java.io.File
-   File field_5;
+   File file;
    // $VF: renamed from: b java.lang.String
-   String field_6;
+   String extension;
    // $VF: renamed from: A java.lang.String
-   String field_7;
+   String gmVersion;
    // $VF: renamed from: a java.lang.String
-   String field_8;
+   String baseName;
 
    // $VF: renamed from: a () java.lang.String
-   public String method_27() {
-      return this.field_6;
+   public String getExtension() {
+      return this.extension;
    }
 
    public DetectedGame(File var1) {
-      this.field_5 = var1;
+      this.file = var1;
       String var2 = var1.getAbsolutePath();
-      this.field_8 = var2.substring(var2.lastIndexOf(File.separatorChar) + 1, var2.lastIndexOf(46));
-      this.field_4 = this.field_5.length() / 1048576.0;
-      this.field_6 = var2.substring(var2.lastIndexOf(46) + 1);
-      if (this.field_6.equals("g61")) {
-         this.field_7 = "GM6";
+      this.baseName = var2.substring(var2.lastIndexOf(File.separatorChar) + 1, var2.lastIndexOf(46));
+      this.sizeMb = this.file.length() / 1048576.0;
+      this.extension = var2.substring(var2.lastIndexOf(46) + 1);
+      if (this.extension.equals("g61")) {
+         this.gmVersion = "GM6";
       } else {
-         this.field_7 = "GM7";
+         this.gmVersion = "GM7";
       }
    }
 
    @Override
    public String toString() {
-      return this.field_8 + " (" + String.format("%.2f", this.field_4) + " MB) - " + this.field_7;
+      return this.baseName + " (" + String.format("%.2f", this.sizeMb) + " MB) - " + this.gmVersion;
    }
 }

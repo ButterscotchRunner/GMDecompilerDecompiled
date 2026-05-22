@@ -5,20 +5,20 @@ import java.awt.event.WindowEvent;
 
 // $VF: renamed from: d
 class ProgressDialogListener extends WindowAdapter implements ActionListener {
-   private ProgressDialog field_48;
+   private ProgressDialog dialog;
 
    @Override
    public void actionPerformed(ActionEvent var1) {
-      GmDecompiler.field_22.stop();
-      this.field_48.dispose();
+      GmDecompiler.workerThread.stop();
+      this.dialog.dispose();
    }
 
    @Override
    public void windowClosed(WindowEvent var1) {
-      GmDecompiler.field_22.stop();
+      GmDecompiler.workerThread.stop();
    }
 
    ProgressDialogListener(ProgressDialog var1, Object var2) {
-      this.field_48 = var1;
+      this.dialog = var1;
    }
 }
