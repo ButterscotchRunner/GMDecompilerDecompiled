@@ -21,7 +21,7 @@ public class class_12 extends class_11 {
    public int read() throws IOException {
       int var1;
       if ((var1 = this.field_14.read()) == -1) {
-         throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}l0"));
+         throw new IOException("Unexpected end of file");
       }
 
       var1 = var1 + this.field_15 & 0xFF;
@@ -33,7 +33,7 @@ public class class_12 extends class_11 {
    public int read(byte[] var1, int var2, int var3) throws IOException {
       int var4;
       if ((var4 = this.field_14.read(var1, var2, var3)) != var3) {
-         throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}l0"));
+         throw new IOException("Unexpected end of file");
       }
 
       int var5;

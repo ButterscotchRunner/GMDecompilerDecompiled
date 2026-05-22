@@ -29,7 +29,7 @@ class class_0 extends FileFilter {
    }
 
    class_0(String var1, String var2) {
-      this.field_0 = new String[]{class_19.method_88("{") + var1};
+      this.field_0 = new String[]{"." + var1};
       this.field_1 = var2;
    }
 
@@ -43,7 +43,7 @@ class class_0 extends FileFilter {
 
       int var3;
       for (int var10000 = var3 = 0; var10000 < var1.length; var10000 = ++var3) {
-         this.field_0[var3] = class_19.method_88("{") + var1[var3];
+         this.field_0[var3] = "." + var1[var3];
       }
 
       this.field_1 = var2;

@@ -18,23 +18,23 @@ public class class_16 extends JDialog {
    private class_15 field_51 = new class_15(this, null);
 
    public class_16() {
-      super(GmDecompiler.field_30, class_19.method_88("Cze\u007fy{t:2{"));
+      super(GmDecompiler.field_30, "Working...");
       this.setModalityType(ModalityType.APPLICATION_MODAL);
       this.setDefaultCloseOperation(2);
       this.addWindowListener(this.field_51);
-      this.add(new JLabel(class_19.method_88("u")));
+      this.add(new JLabel(" "));
       this.field_49 = new JProgressBar();
       this.field_49.setStringPainted(true);
       this.field_49.setAlignmentX(0.5F);
       this.field_49.setAlignmentY(0.5F);
       this.setLayout(new BoxLayout(this.getContentPane(), 1));
-      JLabel var1 = new JLabel(class_19.method_88("u"));
+      JLabel var1 = new JLabel(" ");
       JPanel var2;
       (var2 = new JPanel(new FlowLayout())).add(var1);
       var2.add(this.field_49);
       var2.add(var1);
       this.add(var2);
-      JButton var3 = new JButton(class_19.method_88("Wtywu9"));
+      JButton var3 = new JButton("Cancel");
       this.add(var1);
       var3.setAlignmentX(0.5F);
       var3.setAlignmentY(0.5F);

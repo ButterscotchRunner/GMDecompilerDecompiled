@@ -86,7 +86,7 @@ public class class_11 extends InputStream {
       for (Inflater var10000 = var2; !var10000.finished(); var10000 = var2) {
          int var6;
          if ((var6 = var2.inflate(var4)) == 0) {
-            throw new IOException(class_19.method_88("{qsqb4\u007fz|f>|wdo!"));
+            throw new IOException("needs moar input");
          }
 
          var5.write(var4, 0, var6);
@@ -153,7 +153,7 @@ public class class_11 extends InputStream {
    public int read() throws IOException {
       int var1;
       if ((var1 = this.field_14.read()) == -1) {
-         throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}l0"));
+         throw new IOException("Unexpected end of file");
       }
 
       if (this.field_17 != null) {
@@ -168,7 +168,7 @@ public class class_11 extends InputStream {
    public int read(byte[] var1, int var2, int var3) throws IOException {
       int var4;
       if ((var4 = this.field_14.read(var1, var2, var3)) != var3) {
-         throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}l0"));
+         throw new IOException("Unexpected end of file");
       }
 
       int var5;
@@ -188,7 +188,7 @@ public class class_11 extends InputStream {
    public String method_53() throws IOException {
       byte[] var1 = new byte[this.read()];
       if (this.read(var1) < var1.length) {
-         throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}l0"));
+         throw new IOException("Unexpected end of file");
       } else {
          return new String(var1);
       }
@@ -216,7 +216,7 @@ public class class_11 extends InputStream {
       byte[] var2 = new byte[this.method_44()];
       long var3 = this.read(var2);
       if (var3 < var2.length) {
-         throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}l0"));
+         throw new IOException("Unexpected end of file");
       } else {
          return new String(var2);
       }

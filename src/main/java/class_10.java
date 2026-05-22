@@ -83,7 +83,7 @@ public class class_10 {
    // $VF: renamed from: a (java.awt.Image) void
    public void method_34(Image var1) throws IOException {
       ByteArrayOutputStream var2 = new ByteArrayOutputStream();
-      ImageIO.write((RenderedImage)var1, class_19.method_88("tz%"), var2);
+      ImageIO.write((RenderedImage)var1, "bmp", var2);
       this.method_32(var2.toByteArray());
    }
 
@@ -108,7 +108,7 @@ public class class_10 {
    // $VF: renamed from: A (java.lang.String) void
    public void method_38(String var1) throws IOException {
       this.method_31(Math.min(var1.length(), 255));
-      this.field_13.write(var1.getBytes(class_19.method_88("pcqx<")), 0, Math.min(var1.length(), 255));
+      this.field_13.write(var1.getBytes("ascii"), 0, Math.min(var1.length(), 255));
    }
 
    // $VF: renamed from: a (int) void
@@ -128,6 +128,6 @@ public class class_10 {
    // $VF: renamed from: a (java.lang.String) void
    public void method_41(String var1) throws IOException {
       this.method_39(var1.length());
-      this.field_13.write(var1.getBytes(class_19.method_88("pcqx<")));
+      this.field_13.write(var1.getBytes("ascii"));
    }
 }

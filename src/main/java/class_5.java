@@ -24,7 +24,7 @@ class class_5 {
       this.field_8 = var2.substring(var2.lastIndexOf(File.separatorChar) + 1, var2.lastIndexOf(46));
       this.field_4 = this.field_5.length() / 1048576.0;
       this.field_6 = var2.substring(var2.lastIndexOf(46) + 1);
-      if (this.field_6.equals(class_19.method_88("q!d"))) {
+      if (this.field_6.equals("g61")) {
          this.field_7 = "GM6";
       } else {
          this.field_7 = "GM7";
@@ -33,6 +33,6 @@ class class_5 {
 
    @Override
    public String toString() {
-      return this.field_8 + class_19.method_88("4}") + String.format(class_19.method_88("0:$3"), this.field_4) + class_19.method_88("2^S;6>u") + this.field_7;
+      return this.field_8 + " (" + String.format("%.2f", this.field_4) + " MB) - " + this.field_7;
    }
 }

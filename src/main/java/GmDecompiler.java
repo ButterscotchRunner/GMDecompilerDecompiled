@@ -65,20 +65,20 @@ public class GmDecompiler {
    // $VF: renamed from: e java.lang.String[][]
    static String[][] field_35 = new String[][]{
       {
-            class_19.method_88("qz>"),
-            class_19.method_88("qr-"),
-            class_19.method_88("rv!"),
-            class_19.method_88("q!d"),
-            class_19.method_88("q e"),
-            class_19.method_88("so0")
+            "gmk",
+            "gex",
+            "dat",
+            "g61",
+            "g70",
+            "exe"
       },
       {
-            class_19.method_88("]V.:Xrq\u007fa;9}{p|"),
-            class_19.method_88("RY!5Tlfpsgwzwg:=bq~|"),
-            class_19.method_88("RY!5Tlfpsgwzw4^tqu&=euv|"),
-            class_19.method_88("NE<'<(Ggr|cgq(Vexq:M||\u007f)9o$8|"),
-            class_19.method_88("IB:.Cazzgaq.Rc`w>K|z{/1i!?|"),
-            class_19.method_88("AJ%Czbbszfojo'!cnb|")
+            "GM7 Files (gmk)",
+            "GM7 Extensions (gex)",
+            "GM7 Extension Data (dat)",
+            "GM6.1 Instant Play Data (g61)",
+            "GM7 Instant Play Data (g70)",
+            "GM Executable (exe)"
       }
    };
    // $VF: renamed from: D g
@@ -102,11 +102,11 @@ public class GmDecompiler {
    static void method_57() {
       int var0 = field_33.getSelectedIndex();
       if (method_65() == null || !method_65().exists()) {
-         method_62(class_19.method_88("S}zp1p}pn4pzm4\u007fmlgr;!Wjzbgk5hzea]qD5^zW{"));
+         method_62("File does not exist. Choose another one.");
       } else if (var0 == -1) {
-         method_62(class_19.method_88("Dyrucp3wtzpg}5z4rtk}d5e}`p#4gg+w\\zXgU5R4Z|Sq\u0018aBdA5JuN`Bx@,"));
+         method_62("Please choose a valid file, or choose a file type manually");
       } else if (var0 == 5 && field_27.getSelectedIndex() == -1) {
-         method_62(class_19.method_88("yDOH^M\u000eJIGMZ@\bG\tOIV@Y\b[QT\u0004\u0012FG\bUAfGyL-\\fL!MzL%^c[jAuG=E\u007fGdI~E,"));
+         method_62("Please choose a valid exe, or choose the exe version manually");
       } else {
          field_36.method_69();
 
@@ -122,10 +122,10 @@ public class GmDecompiler {
                   method_63();
                   break;
                case 3:
-                  method_59(method_65(), class_18.method_86(method_65(), class_19.method_88(";s{c")));
+                  method_59(method_65(), class_18.method_86(method_65(), ".gm6"));
                   break;
                case 4:
-                  method_58(method_65(), class_18.method_86(method_65(), class_19.method_88(";s{>")));
+                  method_58(method_65(), class_18.method_86(method_65(), ".gmk"));
                   break;
                case 5:
                   method_60();
@@ -136,11 +136,11 @@ public class GmDecompiler {
                @Override
                public void run() {
                   GmDecompiler.field_36.dispose();
-                  JOptionPane.showMessageDialog(GmDecompiler.field_30, class_19.method_88("Hfak*\u007f{aejv}gk!}kl~ki|\u007f{zc,"));
+                  JOptionPane.showMessageDialog(GmDecompiler.field_30, "File processed successfully");
                }
             });
          } catch (Exception var2) {
-            JOptionPane.showMessageDialog(field_30, var2.getMessage(), class_19.method_88("Tb`~'"), 0);
+            JOptionPane.showMessageDialog(field_30, var2.getMessage(), "Error", 0);
             field_36.dispose();
             var2.printStackTrace();
          }
@@ -176,13 +176,13 @@ public class GmDecompiler {
       FileInputStream var0 = new FileInputStream(method_65());
       switch (field_27.getSelectedIndex()) {
          case 0:
-            FileOutputStream var6 = new FileOutputStream(class_18.method_86(method_65(), class_19.method_88(";s{1")));
+            FileOutputStream var6 = new FileOutputStream(class_18.method_86(method_65(), ".gmd"));
             class_1.method_26(var0, var6);
             var0.close();
             var6.close();
             break;
          case 1:
-            FileOutputStream var1 = new FileOutputStream(class_18.method_86(method_65(), class_19.method_88(";s{c")));
+            FileOutputStream var1 = new FileOutputStream(class_18.method_86(method_65(), ".gm6"));
             class_1.method_23(var0, var1, true);
             var0.close();
             var1.close();
@@ -198,15 +198,15 @@ public class GmDecompiler {
             (var5 = new class_10(var2)).method_39(1234321);
             var5.method_39(701);
             class_18.method_79(var4, var2, true);
-            class_18.method_76(method_65(), var2.toByteArray(), class_19.method_88(";s{>"));
+            class_18.method_76(method_65(), var2.toByteArray(), ".gmk");
             break;
          default:
-            throw new IOException(class_19.method_88("A|\u007ff1bwgn}q{9qbp%zia!mga-}ceeqgp[`S1"));
+            throw new IOException("This version exe not yet implemented");
       }
    }
 
    static {
-      UIManager.put(class_19.method_88("ilpty5\u007fu~\u007f\\\u007fbz9"), Boolean.FALSE);
+      UIManager.put("swing.boldMetal", Boolean.FALSE);
 
       try {
          UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
@@ -216,8 +216,8 @@ public class GmDecompiler {
 
       field_32 = System.out;
       System.setOut(new PrintStream(new ByteArrayOutputStream()));
-      field_18 = new class_17(class_19.method_88("ryrpr{\u007fetx{'"), class_19.method_88("xtd`Dtasy!"));
-      class_0 var0 = new class_0(field_35[0], class_19.method_88("Uy{4C`cdsgkq|5\\y$Snxe&"));
+      field_18 = new class_17("gmdecompiler", "lastTarget");
+      class_0 var0 = new class_0(field_35[0], "All Supported Gm Files");
       field_18.addChoosableFileFilter(var0);
 
       int var1;
@@ -226,14 +226,14 @@ public class GmDecompiler {
       }
 
       field_18.setFileFilter(var0);
-      field_20 = new class_17(class_19.method_88("ryrpr{\u007fetx{'"), class_19.method_88("yueaXD]`idk!"));
-      field_20.addChoosableFileFilter(field_26 = new class_0(class_19.method_88("qzc"), class_19.method_88("SX!4Uqz`}wsq8=|y2|")));
-      field_20.addChoosableFileFilter(field_37 = new class_0(class_19.method_88("qz>"), class_19.method_88("SX 4Uqz`}wsq8=|yo|")));
+      field_20 = new class_17("gmdecompiler", "lastIPOutput");
+      field_20.addChoosableFileFilter(field_26 = new class_0("gm6", "GM6 Editable (gm6)"));
+      field_20.addChoosableFileFilter(field_37 = new class_0("gmk", "GM7 Editable (gmk)"));
    }
 
    // $VF: renamed from: d () void
    static void method_61() throws IOException, DataFormatException {
-      field_36.method_70(-1, class_19.method_88("Pptfieg}r2"));
+      field_36.method_70(-1, "Decrypting");
       class_11 var0;
       (var0 = new class_11(method_65())).skip(8L);
       var0.method_43(var0.method_44(), false);
@@ -241,7 +241,7 @@ public class GmDecompiler {
       (var1 = class_18.method_72(var0))[0] = -68;
       var1[4] = 1;
       String[] var2 = class_18.method_87(var0 = new class_11(new ByteArrayInputStream(var1)), true);
-      class_18.method_81(method_65(), var1, 0, var0.method_56(), class_19.method_88(";ss1"));
+      class_18.method_81(method_65(), var1, 0, var0.method_56(), ".ged");
       class_18.method_85(method_65(), var0, var2);
    }
 
@@ -251,7 +251,7 @@ public class GmDecompiler {
          // $VF: renamed from: run () void
          @Override
          public void run() {
-            JOptionPane.showMessageDialog(GmDecompiler.field_30, var0, class_19.method_88("Tb`~'"), 0);
+            JOptionPane.showMessageDialog(GmDecompiler.field_30, var0, "Error", 0);
          }
       });
    }
@@ -259,33 +259,31 @@ public class GmDecompiler {
    public static void main(String[] var0) throws IOException {
       System.out
          .println(
-            class_19.method_88(
-               "\u0013;9:>;=:2;1:6;5:*;):.;-:\";!:&;%:\u001a;\u0019:\u001e;\u001d:\u0012;\u0011:\u0016;\u0015:\n\u0012\t9\r8\u000e9\u00018\u00029\u00058\u0006998:9=8>918295869)8*9-8.9!8\"9%8&9\u0019;0:\u001d8\u001e9\u00118\u00129\u0016;\u0016:\t8\n:\r8\u000e9\u0002;\u0002:\u0006;\u0006::;::>8>:2;295869)8)\u0013.8.9!8\"9&8%9\u001a8\u001a9\u001e8\u001e9\u00128\u00119\u0015;\u00169\n8\t9\u000e8\r9\u0001;\u00029\u00058\u0006998::\u0017;>918295;5:);*9-;.9!;!:%8%9\u0019;\u001a:\u001d;\u001d9\u00118\u00119\u00158\u00169\t8\n9\u000e\u0012\r9\u00018\u00029\u00058\u00059:89:>8=:2819686:)8):.8-9\"8!:&8&9\u00198\u001a9\u001d;4:\u00118\u00129\u00158\u00169\t8\n9\r8\u000e9\u00018\u00029\u00058\u0006998:9=8>918295869)8*9-8-\u0013\"8M{cmuzXlSvS8\\`\u0011Y^uTlYk@8e{Km]z@lMk\u0005n\u00147*8^\\PW>:\u001b;295869)8*9-8.9!8\"9%8&9\u00198\u001a9\u001d8\u001e9\u00118\u00129\u00158\u00169\t8\n9\r8\u000e9\u0002\u0012\u00019\u00058\u0006998:9=8vmeh(6:oan'yfullakh6avh8&9\u00198\u001a9\u001d8\u001e9\u0011;8:\u00158\u00169\t8\n9\r8\u000e9\u00018\u00029\u00058\u0006998:9=8>918295869)8*9-8.9!8!\u0013&;%:\u001a;\u0019:\u001e;\u001d:\u0012;\u0011:\u0016;\u0015:\n;\t:\u000e;\r:\u0002;\u0001:\u0006;\u0005::;9:>;=:2;1:_"
-            )
+            "\n################################################\n#                                              #\n#        ## #   #    ## ### ### ##  ###        #\n#       # # #   #   # #  #  # # # #  #         #\n#       ### #   #   ###  #  # # ##   #         #\n#       # # ### ### # #  #  ### # # ###        #\n#                                              #\n# Obfuscation by Allatori Obfuscator v2.3 DEMO #\n#                                              #\n#           http://www.allatori.com            #\n#                                              #\n################################################\n"
          );
       System.setOut(field_32);
-      Preferences var1 = Preferences.userRoot().node(class_19.method_88("ryrpr{\u007fetx{'"));
-      if (class_19.method_88("e").equals(var1.get(class_19.method_88("v~n_y||nbz1"), class_19.method_88("e")))) {
+      Preferences var1 = Preferences.userRoot().node("gmdecompiler");
+      if ("0".equals(var1.get("hasAccepted", "0"))) {
          method_64();
       }
 
-      var1.put(class_19.method_88("v~n_y||nbz1"), class_19.method_88("d"));
+      var1.put("hasAccepted", "1");
       JPanel var2 = new JPanel();
       GroupLayout var3 = new GroupLayout(var2);
       var2.setLayout(var3);
       var3.setAutoCreateGaps(true);
       var3.setAutoCreateContainerGaps(true);
-      field_21 = new JButton(class_19.method_88("^zrwx`0"));
+      field_21 = new JButton("License");
       field_21.addActionListener(field_39);
-      field_29 = new JButton(class_19.method_88("Pr}d!"));
+      field_29 = new JButton("About");
       field_29.addActionListener(field_39);
-      field_23 = new JButton(class_19.method_88("Y{w1"));
+      field_23 = new JButton("Load");
       field_23.addActionListener(field_39);
-      field_31 = new JButton(class_19.method_88("Ikga!Mlvye`q)Tfd,"));
+      field_31 = new JButton("Load Instant Play");
       field_31.addActionListener(field_39);
-      JLabel var4 = new JLabel(class_19.method_88("Frcusgo"));
+      JLabel var4 = new JLabel("Target:");
       field_42 = new JTextField();
-      JLabel var5 = new JLabel(class_19.method_88("Eibto"));
+      JLabel var5 = new JLabel("Type:");
       field_33 = new JComboBox();
       String[] var9;
       int var8 = (var9 = field_35[0]).length;
@@ -298,14 +296,14 @@ public class GmDecompiler {
 
       field_33.setSelectedIndex(-1);
       field_33.addActionListener(field_39);
-      JLabel var16 = new JLabel(class_19.method_88("\\`\u007f9K}ljxw|#u"));
+      JLabel var16 = new JLabel("Exe Version: ");
       field_27 = new JComboBox();
-      field_27.addItem(class_19.method_88(" :%\u0014"));
-      field_27.addItem(class_19.method_88("$=!= =d"));
-      field_27.addItem(class_19.method_88("!9e"));
+      field_27.addItem("5.3A");
+      field_27.addItem("6.0/6.1");
+      field_27.addItem("7.0");
       field_27.setSelectedIndex(-1);
       field_27.setEnabled(false);
-      field_38 = new JButton(class_19.method_88("Ba~qs`&"));
+      field_38 = new JButton("Process");
       field_38.addActionListener(field_39);
       var3.setHorizontalGroup(
          var3.createParallelGroup()
@@ -332,13 +330,13 @@ public class GmDecompiler {
             .addComponent(field_38)
       );
       field_25 = new JTabbedPane();
-      field_25.addTab(class_19.method_88("Xu\u007f;"), null, var2);
+      field_25.addTab("Main", null, var2);
       JPanel var17 = new JPanel();
       GroupLayout var18 = new GroupLayout(var17);
       var17.setLayout(var18);
       var18.setAutoCreateGaps(true);
       var18.setAutoCreateContainerGaps(true);
-      File[] var19 = new File(FileSystemView.getFileSystemView().getDefaultDirectory().getAbsolutePath() + class_19.method_88(";LxM\u007fRryy&")).listFiles();
+      File[] var19 = new File(FileSystemView.getFileSystemView().getDefaultDirectory().getAbsolutePath() + "/YoYoGames").listFiles();
       ArrayList var10 = new ArrayList();
       if (var19 != null) {
          File[] var14 = var19;
@@ -351,7 +349,7 @@ public class GmDecompiler {
             if ((var15 = (var11 = var14[var12]).listFiles(new FilenameFilter() {
                @Override
                public boolean accept(File var1, String var2x) {
-                  return var2x.endsWith(class_19.method_88("q!d")) || var2x.endsWith(class_19.method_88("q e"));
+                  return var2x.endsWith("g61") || var2x.endsWith("g70");
                }
             })) != null && var15.length > 0) {
                var10.add(new class_5(var15[0]));
@@ -359,14 +357,14 @@ public class GmDecompiler {
          }
       }
 
-      JLabel var20 = new JLabel(class_19.method_88("^~m\u007f}ox~2\\pwsho"));
+      JLabel var20 = new JLabel("Detected Games:");
       field_19 = new JList<>(var10.toArray());
       field_19.setSelectionMode(0);
-      JLabel var21 = new JLabel(class_19.method_88("[`cdea3`so"));
+      JLabel var21 = new JLabel("Output to:");
       field_40 = new JTextField();
-      field_41 = new JButton(class_19.method_88("Vgxcc0"));
+      field_41 = new JButton("Browse");
       field_41.addActionListener(field_39);
-      field_34 = new JButton(class_19.method_88("Yy}rtlsq0"));
+      field_34 = new JButton("Decompile");
       field_34.addActionListener(field_39);
       JScrollPane var22 = new JScrollPane(field_19);
       var18.setHorizontalGroup(
@@ -385,8 +383,8 @@ public class GmDecompiler {
             .addGap(15, 15, Integer.MAX_VALUE)
             .addComponent(field_34)
       );
-      field_25.addTab(class_19.method_88("\\zeapzf5Mx\u007f,"), null, var17);
-      field_30 = new JFrame(class_19.method_88("]V9^{xrwbr}\u007fd;#") + field_28);
+      field_25.addTab("Instant Play", null, var17);
+      field_30 = new JFrame("GM Decompiler v" + field_28);
       field_30.setDefaultCloseOperation(3);
       GroupLayout var23;
       (var23 = new GroupLayout(field_30.getContentPane())).setAutoCreateGaps(true);
@@ -410,13 +408,11 @@ public class GmDecompiler {
 
    // $VF: renamed from: C () void
    static void method_63() throws IOException, DataFormatException {
-      field_36.method_70(-1, class_19.method_88("Pptfieg}r2"));
+      field_36.method_70(-1, "Decrypting");
       File var0;
-      if (!(var0 = class_18.method_86(method_65(), class_19.method_88(";ss1"))).exists()) {
+      if (!(var0 = class_18.method_86(method_65(), ".ged")).exists()) {
          throw new IOException(
-            class_19.method_88(
-               "Ijg-z+kclo!~nn%m\u007fo9lwgx$2Fpas+f\u007fXn\t~FjY*DdS*\u001aeDg_5\u0017n_\u007f\u0011\u0000FcTxS+\\y*7gkcn3$ene*oe%~rn9y\u007ffx*td}nsy{"
-            )
+            "Can't find the ged file. Make sure that for <name>.dat,\nthere is <name>.ged in the same folder."
          );
       }
 
@@ -433,10 +429,8 @@ public class GmDecompiler {
 
    // $VF: renamed from: c () void
    static void method_64() {
-      String var0 = class_19.method_88(
-         "Wqpzcq2lra>`jq:am}u5r{dazu|p)me`\u0015YcFe4SrOq[5M{\u001aaMq\u0006sNxNzZ}@r\txCvpzep+\u001e\u0018WXSW[9XSV@ZUP\u000b\u001eAz}m||n|~5\u001dW\u001f5\u0003$\u0002-\u001dWRtT\u001e0AM}U5R{DaZu\\p\t}Y5efycxpwq=UM8PG:tkp&x`m\bzcxw5kq*gPp_fEf[wH`[q\u0019{T5Q|C5B{LqD`GzG\u001e^}t`6{~4\u007fzy}x|zun|jzu5`fg5`ujp)`e5A|S\u001f^f[rTz_y\u0019d[vNuAp\u000f\u001elz\rcOg[uDal86fddbzo`25kqiejzu|c}n|ym.z{\u001ekvV{C{EuP|Q}Jl\u00199\u001apL`NpS4Gm]fKfZ4Eg5}{e}}wq=9\u0014|j4jgjboqdp\"sbf.tgm*q\\fSvE4]g\u001d}PqPf_vQ4JzRg\u000e\u001fEu\\x\u00054Eg5pwxpsw5~ukf|p:tv4g5sqq`a`.zo4\u007ff\\zQ\u001fE|[f\u001dgQsMc[g@:\u0006AI}Q5DzMy\\pOf5uxl1x{vxzmp\u0013bsziur|nzq5br.z}|og\u0015gYsEcSgX4J}X`\u001at\u0005aUpS\u001eOtT4MzDyCa5vo5dg{{z4j}pg:fjrrb`fg;\u0007\u001eK[M4F\\vQxFt\u001e8QR4GzL4[rWqC5U{\u0002aEq\u000eaLfGf5uxq1w}{y}j|vzi5lz&ai}q5a}mpggoj"
-      );
-      if (JOptionPane.showConfirmDialog(field_30, var0, class_19.method_88("Pr}d!"), 0) == 1) {
+      String var0 = "Before you use this software you MUST agree to the following license:\n\nBEGIN LICENSE\n\nCopyright (C) 2008 Clam\n\nThis software is provided AS-IS and may\nonly be redistributed on the condition\nthat no modifications are made to the\noriginal package.\nNo warranty, support, responsibility or\naccountability - either express or implied -\nis provided for any direct or indirect loss,\nharm, or damage caused as a result of using\nthis software. This includes any license\nviolations of other software that a user\nmay commit by using this software.\n\nEND LICENSE\n\nDo you agree to the terms and conditions in this license?";
+      if (JOptionPane.showConfirmDialog(field_30, var0, "About", 0) == 1) {
          System.exit(0);
       }
    }
@@ -466,7 +460,7 @@ public class GmDecompiler {
                }
             }
 
-            boolean var3 = var1.equals(class_19.method_88("so0"));
+            boolean var3 = var1.equals("exe");
             field_27.setEnabled(var3);
             if (var3) {
                method_68();
@@ -477,9 +471,9 @@ public class GmDecompiler {
 
    // $VF: renamed from: A () void
    static void method_67() throws IOException {
-      field_36.method_70(-1, class_19.method_88("Pptfieg}r2"));
+      field_36.method_70(-1, "Decrypting");
       class_11 var0 = new class_11(method_65());
-      class_10 var1 = new class_10(class_18.method_86(method_65(), class_19.method_88(";s{b")));
+      class_10 var1 = new class_10(class_18.method_86(method_65(), ".gm7"));
       class_18.method_74(var0, var1, 8, true, true);
       var0.close();
       var1.method_36();

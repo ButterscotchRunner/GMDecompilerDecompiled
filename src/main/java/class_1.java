@@ -21,7 +21,7 @@ public class class_1 {
 
    // $VF: renamed from: F (h, j) java.lang.String[]
    private static String[] method_0(class_11 var0, class_10 var1) throws IOException, DataFormatException {
-      System.out.println(class_19.method_88("Qmcfqvg}rr?g{grdp&"));
+      System.out.println("Extracting scripts");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -47,7 +47,7 @@ public class class_1 {
             }
 
             if (var6.length >= 8 && var6[4] == 47 && var6[5] == 47 && var6[6] == 32 && var6[7] == 46) {
-               throw new IOException(class_19.method_88("A{rl`pp`yq?qvq;{b5a}lp#fitl|m1"));
+               throw new IOException("Unexpected end of file reached");
             }
 
             var1.method_40(var6, 4, var6.length - 4);
@@ -59,7 +59,7 @@ public class class_1 {
 
    // $VF: renamed from: f (h, j) java.lang.String[]
    private static String[] method_1(class_11 var0, class_10 var1) throws IOException {
-      System.out.println(class_19.method_88("Qmcfqvg}rr?{z\u007f~wp&"));
+      System.out.println("Extracting objects");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -93,7 +93,7 @@ public class class_1 {
 
    // $VF: renamed from: E (h, j) java.lang.String[]
    private static String[] method_2(class_11 var0, class_10 var1) throws IOException {
-      System.out.println(class_19.method_88("Plbgpwf|ss>svzn&"));
+      System.out.println("Extracting fonts");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -126,7 +126,7 @@ public class class_1 {
 
    // $VF: renamed from: e (h, j) java.lang.String[]
    private static String[] method_3(class_11 var0, class_10 var1) throws IOException {
-      System.out.println(class_19.method_88("Plbgpwf|ss>ex`r&"));
+      System.out.println("Extracting paths");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -155,7 +155,7 @@ public class class_1 {
 
    // $VF: renamed from: D (h, j) java.lang.String[]
    private static String[] method_4(class_11 var0, class_10 var1) throws IOException, DataFormatException {
-      System.out.println(class_19.method_88("Qmcfqvg}rr?vyvpsvzrzd&"));
+      System.out.println("Extracting backgrounds");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -216,7 +216,7 @@ public class class_1 {
          }
       }
 
-      System.out.println(class_19.method_88("}{1vsr'"));
+      System.out.println("oh dear");
       return -1;
    }
 
@@ -242,7 +242,7 @@ public class class_1 {
 
    // $VF: renamed from: C (h, j) java.lang.String[]
    private static String[] method_8(class_11 var0, class_10 var1) throws IOException {
-      System.out.println(class_19.method_88("@|rw`gvlcc.vfqda&"));
+      System.out.println("Extracting sounds");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -277,7 +277,7 @@ public class class_1 {
    static String[] method_9(class_11 var0, class_10 var1, File var2) throws IOException, DataFormatException {
       int var3 = var0.method_44();
       File var4;
-      if (!(var4 = class_18.method_80(var2, var2.getName() + class_19.method_88("Azej\u007fqjwyq&"))).exists() && var3 > 0) {
+      if (!(var4 = class_18.method_80(var2, var2.getName() + "_extensions")).exists() && var3 > 0) {
          var4.mkdir();
       }
 
@@ -289,7 +289,7 @@ public class class_1 {
          String var8 = var0.method_54();
          var5[var6] = var8;
          class_10 var9;
-         (var9 = new class_10(new File(var4.getAbsolutePath() + File.separator + var8 + class_19.method_88(";ss1")))).method_39(var7);
+         (var9 = new class_10(new File(var4.getAbsolutePath() + File.separator + var8 + ".ged"))).method_39(var7);
          var9.method_39(1);
          var9.method_41(var8);
          method_6(var0, var9);
@@ -353,7 +353,7 @@ public class class_1 {
 
    // $VF: renamed from: c (h, j) java.lang.String[]
    private static String[] method_10(class_11 var0, class_10 var1) throws IOException {
-      System.out.println(class_19.method_88("Plbgpwf|ss>gv{w&"));
+      System.out.println("Extracting rooms");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -443,7 +443,7 @@ public class class_1 {
 
    // $VF: renamed from: b (h, j) java.lang.String[]
    private static String[] method_12(class_11 var0, class_10 var1) throws IOException, DataFormatException {
-      System.out.println(class_19.method_88("Qmcfqvg}rr?ghgr`a&"));
+      System.out.println("Extracting sprites");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -477,7 +477,7 @@ public class class_1 {
 
    // $VF: renamed from: a (h, j, int, boolean, boolean, java.util.ArrayList, byte[]) void
    private static void method_13(class_11 var0, class_10 var1, int var2, boolean var3, boolean var4, ArrayList<String> var5, byte[] var6) throws IOException {
-      System.out.println(class_19.method_88("C\u007fqtcduo``-uos}ox`&"));
+      System.out.println("Extracting settings");
       var0.skip(16L);
       method_17(8, var0, var1);
       var0.skip(4L);
@@ -510,11 +510,11 @@ public class class_1 {
       if (var6 == null) {
          InputStream var10 = null;
          File var8;
-         if ((var8 = new File(class_19.method_88("77~|{ykue6{z:"))).exists()) {
+         if ((var8 = new File("./default.ico")).exists()) {
             var10 = new FileInputStream(var8);
          } else {
             URL var9;
-            if ((var9 = GmDecompiler.class.getClassLoader().getResource(class_19.method_88("zz{\u007fosm0\u007f|:"))) != null) {
+            if ((var9 = GmDecompiler.class.getClassLoader().getResource("default.ico")) != null) {
                var10 = var9.openStream();
             }
          }
@@ -523,7 +523,7 @@ public class class_1 {
             var6 = class_18.method_72(var10);
          } else {
             var6 = new byte[0];
-            System.out.println(class_19.method_88("}vxz0{|`<spavq74}zr3ly#zipk4|z+yU{Bu\\yJ4]q[4Y{\u001b}GzI4Tz\u0003yM~J4\\}N4r|{q0crxu1"));
+            System.out.println("icon not found, you'll need to manually add an icon to make the file valid");
          }
       }
 
@@ -557,7 +557,7 @@ public class class_1 {
 
    // $VF: renamed from: A (h, j) java.lang.String[]
    private static String[] method_14(class_11 var0, class_10 var1) throws IOException {
-      System.out.println(class_19.method_88("Plbgpwf|ss>apy\u007fylzc&"));
+      System.out.println("Extracting timelines");
       method_17(4, var0, var1);
       int var2;
       String[] var3 = new String[var2 = var0.method_44()];
@@ -646,14 +646,14 @@ public class class_1 {
       }
 
       class_10 var8 = new class_10(var1);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Qmcfqvg}rr?yy|u4wps`i{dg,wc{k>"));
+      GmDecompiler.field_36.method_70(-1, "Extracting main settings block");
       byte[] var9 = method_21(var4, var7, var6);
-      System.out.println(class_19.method_88("G~~d`|}s<Q,P@-5ph9"));
+      System.out.println("Skipping D3DX8.dll");
       var4.skip(var4.method_44());
       var4.skip(var4.method_44());
       String var10;
-      var10 = (var10 = GmDecompiler.method_65().getAbsolutePath()).substring(0, Math.max(0, var10.lastIndexOf(class_19.method_88(";qn0"))));
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Ppt{}eaqofvz\u007f5_up4"));
+      var10 = (var10 = GmDecompiler.method_65().getAbsolutePath()).substring(0, Math.max(0, var10.lastIndexOf(".exe")));
+      GmDecompiler.field_36.method_70(-1, "Decompressing Data");
       int var11;
       byte[] var12 = new byte[var11 = var4.method_44()];
       var4.read(var12);
@@ -665,40 +665,40 @@ public class class_1 {
       class_18.method_74(var14, var16, 0, true, true);
       var16.method_35();
       byte[] var17 = var15.toByteArray();
-      class_18.method_76(GmDecompiler.method_65(), var17, class_19.method_88(";s{'"));
+      class_18.method_76(GmDecompiler.method_65(), var17, ".gmr");
       (var4 = new class_11(new ByteArrayInputStream(var17))).skip(4L);
       method_17(20, var4, var8);
       var8.method_35();
       var1.write(var9);
       var4.skip(4L);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Dxvsdcrhgg*Dutkobi}o&"));
+      GmDecompiler.field_36.method_70(-1, "Extracting Extensions");
       String[] var21 = method_9(var4, var8, var3);
       String[][] var23 = new String[9][];
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Fpvpy{t4Ozjz|&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Sounds");
       var23[0] = method_8(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("H~x~wuz:Akcsb~&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Sprites");
       var23[1] = method_12(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Tbdbkif&Lfnmmufsxc&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Backgrounds");
       var23[2] = method_4(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("K}{}tvy9Ayfq&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Paths");
       var23[3] = method_3(var4, var8);
       var23[4] = method_0(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("H~x~wuz:Axcsfo&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Scripts");
 
       try {
          Thread.sleep(2000L);
       } catch (InterruptedException var18) {
       }
 
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("K}{}tvy9Ww|m&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Fonts");
       var23[5] = method_2(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Wagahje%Ymc`emd`&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Timelines");
       var23[6] = method_14(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("H~x~wuz:]y{\u007fuo&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Objects");
       var23[7] = method_1(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("K}{}tvy9Cw}t&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Rooms");
       var23[8] = method_10(var4, var8);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("R|yu||`}r2"));
+      GmDecompiler.field_36.method_70(-1, "Finalising");
       method_25(var4, var8, var21);
       method_19(var4, var8, var23, true);
    }
@@ -750,19 +750,19 @@ public class class_1 {
       }
 
       var1.method_39(0);
-      System.out.println(class_19.method_88("{msuyqp~1l`|0"));
-      method_24(var1, 2, class_19.method_88("Acc{bv&"), var2[1]);
-      method_24(var1, 3, class_19.method_88("Gzbzt&"), var2[0]);
-      method_24(var1, 6, class_19.method_88("\\~~u}mvkx{&"), var2[2]);
-      method_24(var1, 8, class_19.method_88("Aqfy&"), var2[3]);
-      method_24(var1, 7, class_19.method_88("Apc{fg&"), var2[4]);
-      method_24(var1, 9, class_19.method_88("W\u007f|e&"), var2[5]);
-      method_24(var1, 12, class_19.method_88("@|zq0Yzzy&"), var2[6]);
-      method_24(var1, 1, class_19.method_88("]q{wug&"), var2[7]);
+      System.out.println("building tree");
+      method_24(var1, 2, "Sprites", var2[1]);
+      method_24(var1, 3, "Sounds", var2[0]);
+      method_24(var1, 6, "Backgrounds", var2[2]);
+      method_24(var1, 8, "Paths", var2[3]);
+      method_24(var1, 7, "Scripts", var2[4]);
+      method_24(var1, 9, "Fonts", var2[5]);
+      method_24(var1, 12, "Time Lines", var2[6]);
+      method_24(var1, 1, "Objects", var2[7]);
       var1.method_39(1);
       var1.method_39(4);
       var1.method_39(0);
-      var1.method_41(class_19.method_88("C\u007f}|&"));
+      var1.method_41("Rooms");
       var1.method_39(var4.length);
 
       for (int var7 = var5 = 0; var7 < var4.length; var7 = ++var5) {
@@ -773,10 +773,10 @@ public class class_1 {
          var1.method_39(0);
       }
 
-      method_18(var1, 3, 10, class_19.method_88("Ru{p1]|srfstm}u;"), new String[0]);
-      method_18(var1, 3, 11, class_19.method_88("Rxywpx2R|y{5Jqnalza&"), new String[0]);
+      method_18(var1, 3, 10, "Game Information", new String[0]);
+      method_18(var1, 3, 11, "Global Game Settings", new String[0]);
       if (var3) {
-         method_18(var1, 3, 13, class_19.method_88("Qmcq~fz{r5Ou{~zsa&"), new String[0]);
+         method_18(var1, 3, 13, "Extension Packages", new String[0]);
       }
    }
 
@@ -835,7 +835,7 @@ public class class_1 {
    private static byte[] method_21(class_11 var0, String[] var1, byte[] var2) throws IOException {
       ByteArrayOutputStream var3 = new ByteArrayOutputStream();
       class_10 var4 = new class_10(var3);
-      System.out.println(class_19.method_88("C\u007fqtcduo``-uos}ox`&"));
+      System.out.println("Extracting settings");
       var0.skip(12L);
       method_17(92, var0, var4);
       if (var0.method_49()) {
@@ -866,11 +866,11 @@ public class class_1 {
       if (var2 == null) {
          InputStream var11 = null;
          File var6;
-         if ((var6 = new File(class_19.method_88("77~|{ykue6{z:"))).exists()) {
+         if ((var6 = new File("./default.ico")).exists()) {
             var11 = new FileInputStream(var6);
          } else {
             URL var7;
-            if ((var7 = GmDecompiler.class.getClassLoader().getResource(class_19.method_88("zz{\u007fosm0\u007f|:"))) != null) {
+            if ((var7 = GmDecompiler.class.getClassLoader().getResource("default.ico")) != null) {
                var11 = var7.openStream();
             }
          }
@@ -879,7 +879,7 @@ public class class_1 {
             var2 = class_18.method_72(var11);
          } else {
             var2 = new byte[0];
-            System.out.println(class_19.method_88("}vxz0{|`<spavq74}zr3ly#zipk4|z+yU{Bu\\yJ4]q[4Y{\u001b}GzI4Tz\u0003yM~J4\\}N4r|{q0crxu1"));
+            System.out.println("icon not found, you'll need to manually add an icon to make the file valid");
          }
       }
 
@@ -900,7 +900,7 @@ public class class_1 {
 
       if (var1 != null) {
          String[] var10;
-         int var9 = (var10 = var1[2].split(class_19.method_88("H{"))).length;
+         int var9 = (var10 = var1[2].split("\\.")).length;
 
          int var8;
          for (int var16 = var8 = 0; var16 < var9; var16 = ++var8) {
@@ -941,14 +941,14 @@ public class class_1 {
       }
 
       ByteArrayOutputStream var14 = new ByteArrayOutputStream();
-      ImageIO.write(var7, class_19.method_88("tz%"), var14);
+      ImageIO.write(var7, "bmp", var14);
       var6 = class_18.method_83(var6 = var14.toByteArray(), 0, var6.length);
       var1.method_29(var6);
    }
 
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream, boolean) void
    static void method_23(InputStream var0, OutputStream var1, boolean var2) throws IOException, DataFormatException {
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("\\z\u007faxu~|n}p2"));
+      GmDecompiler.field_36.method_70(-1, "Initialising");
       int[][] var3 = new int[][]{{0, 700000, 800000, 1420000, 1600000}, {-1, 457832, 486668, 1296488, 1393932}};
       class_11 var4 = var0 instanceof class_11 ? (class_11)var0 : new class_11(var0);
       var4.mark(Integer.MAX_VALUE);
@@ -971,12 +971,12 @@ public class class_1 {
       }
 
       if (!var5) {
-         throw new IOException(class_19.method_88("[{b5p4`p~{y{pg\u007fq%Sk#!qz0"));
+         throw new IOException("Not a recognised Gm6 exe");
       }
 
       byte[] var25 = (byte[])null;
       if (var2) {
-         System.out.println(class_19.method_88("fevulna!}ho!jacd1iqn;"));
+         System.out.println("getting the game icon");
          var4.reset();
          var4.skip(var7);
          var25 = new byte[4264];
@@ -986,7 +986,7 @@ public class class_1 {
          var4.skip(var6 + 8);
       }
 
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("C\u007fqtcduo``-Oddesrb&"));
+      GmDecompiler.field_36.method_70(-1, "Extracting Includes");
       int var26 = var4.method_44();
       boolean var27 = var4.method_49();
       boolean var28 = var4.method_49();
@@ -994,31 +994,31 @@ public class class_1 {
       String var13 = class_18.method_73(GmDecompiler.method_65()).getAbsolutePath() + File.separator;
       ArrayList var14 = new ArrayList();
 
-      for (String var35 = var12; !var35.equals(class_19.method_88("CUSU\f")); var35 = var12 = var4.method_54()) {
-         if (!var12.equals(class_19.method_88("Y/ZE!2~q9"))) {
+      for (String var35 = var12; !var35.equals("READY"); var35 = var12 = var4.method_54()) {
+         if (!var12.equals("D3DX8.dll")) {
             byte[] var15 = new byte[var4.method_44()];
             var4.read(var15);
             var15 = class_18.method_77(var15, 0, var15.length);
             var14.add(var13 + var12);
-            System.out.println(class_19.method_88("Cg~`y{t4z|sq\"u") + var12);
+            System.out.println("Writing file: " + var12);
             class_18.method_78(new File(var13 + var12), var15);
          } else {
-            System.out.println(class_19.method_88("G~~d`|}s<Q,P@-5ph9"));
+            System.out.println("Skipping D3DX8.dll");
             var4.skip(var4.method_44());
          }
       }
 
       String var30;
-      var30 = (var30 = GmDecompiler.method_65().getAbsolutePath()).substring(0, Math.max(0, var30.lastIndexOf(class_19.method_88(";qn0"))));
-      if (new File(var30 + class_19.method_88(";s{'")).exists()) {
-         System.out.println(class_19.method_88("Efscx{gf=ssg9rsy`4dphze5xgk1"));
-         var4 = new class_11(new FileInputStream(new File(var30 + class_19.method_88(";s{'"))));
+      var30 = (var30 = GmDecompiler.method_65().getAbsolutePath()).substring(0, Math.max(0, var30.lastIndexOf(".exe")));
+      if (new File(var30 + ".gmr").exists()) {
+         System.out.println("Previous gmr file being used");
+         var4 = new class_11(new FileInputStream(new File(var30 + ".gmr")));
       } else {
-         System.out.println(class_19.method_88("qquz|d`pngw{~4{{a4bpbf{ey}`2"));
+         System.out.println("decompressing and decrypting");
          int var16;
          byte[] var17 = new byte[var16 = var4.method_44()];
          var4.read(var17);
-         GmDecompiler.field_36.method_70(-1, class_19.method_88("Ppt{}eaqofvz\u007f5_up4"));
+         GmDecompiler.field_36.method_70(-1, "Decompressing Data");
          var17 = class_18.method_77(var17, 0, var16);
          ByteArrayInputStream var18 = new ByteArrayInputStream(var17);
          class_11 var19 = new class_11(var18);
@@ -1031,34 +1031,34 @@ public class class_1 {
       }
 
       class_10 var32 = new class_10(var1);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Secelna!Nagd-Skuei|f&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Game Settings");
       method_13(var4, var32, var26, var27, var28, var14, var25);
       String[][] var34 = new String[9][];
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Fpvpy{t4Ozjz|&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Sounds");
       var34[0] = method_8(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("H~x~wuz:Akcsb~&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Sprites");
       var34[1] = method_12(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Tbdbkif&Lfnmmufsxc&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Backgrounds");
       var34[2] = method_4(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("K}{}tvy9Ayfq&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Paths");
       var34[3] = method_3(var4, var32);
       var34[4] = method_0(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("H~x~wuz:Axcsfo&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Scripts");
 
       try {
          Thread.sleep(2000L);
       } catch (InterruptedException var23) {
       }
 
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("K}{}tvy9Ww|m&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Fonts");
       var34[5] = method_2(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Wagahje%Ymc`emd`&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Timelines");
       var34[6] = method_14(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("H~x~wuz:]y{\u007fuo&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Objects");
       var34[7] = method_1(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("K}{}tvy9Cw}t&"));
+      GmDecompiler.field_36.method_70(-1, "Reading Rooms");
       var34[8] = method_10(var4, var32);
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("R|yu||`}r2"));
+      GmDecompiler.field_36.method_70(-1, "Finalising");
       method_11(var4, var32);
       method_19(var4, var32, var34, false);
    }
@@ -1070,7 +1070,7 @@ public class class_1 {
 
    // $VF: renamed from: a (h, j, java.lang.String[]) void
    private static void method_25(class_11 var0, class_10 var1, String[] var2) throws IOException, DataFormatException {
-      System.out.println(class_19.method_88("GQT@XXV\\SS\u001eF\\WU[A\u0014ATLQ\u0002\\CRA\u0015KXEV>"));
+      System.out.println("rebuilding second game info block");
       method_17(8, var0, var1);
       method_17(4, var0, var1);
       int var3 = var0.method_44();
@@ -1118,11 +1118,11 @@ public class class_1 {
 
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream) void
    static void method_26(InputStream var0, OutputStream var1) throws IOException {
-      GmDecompiler.field_36.method_70(-1, class_19.method_88("Pptfieg}r2"));
+      GmDecompiler.field_36.method_70(-1, "Decrypting");
       class_11 var2;
       (var2 = new class_11(var0)).skip(1500000L);
       if (var2.method_44() != 1230500) {
-         throw new IOException(class_19.method_88("Wwn9|8yt$8wa0"));
+         throw new IOException("Not a gm5 exe");
       }
 
       var2.method_47(class_18.method_75(var2.method_44())[1], false);

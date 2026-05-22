@@ -9,36 +9,36 @@ class class_6 implements ActionListener {
    @Override
    public void actionPerformed(ActionEvent var1) {
       if (var1.getSource() == GmDecompiler.field_29) {
-         String var2 = class_19.method_88("]V9^{xrwbr}\u007fd;#")
+         String var2 = "GM Decompiler v"
             + GmDecompiler.field_28
-            + class_19.method_88("\u001e_")
-            + class_19.method_88("A|\u007ff1ys\u007frf>`ip{a`4ezo`c|cg4_")
-            + class_19.method_88("\u0014\u0018iLMHQKE\u0018TVG\u0018R\\JWGIDTGWF\u0018kWVLGWm\u0018JU|A>^pUwJ_")
-            + class_19.method_88("<Rvyuf3unp?umat9`psqcafp%_")
-            + class_19.method_88("84Smefsvi}q{9{|5`lrpogkzcg.s{{g5PlSvD`SwQqM_")
-            + class_19.method_88("=u6wds2}|g>w|qt5c}~pe4dgby.''$#_")
-            + class_19.method_88("\u0013\u001fxFNMX]BVZP\u0012PW\u001eO\u001fNQ_OE[\u0006PC\u001eMKI[l\u001fy[n^pRe\u0013_")
-            + class_19.method_88("g`t|0t`4h}z4\u007ftvq$|d{n_")
-            + class_19.method_88("84W5b|{{d4ppn4s{qqts`wg57'\u0004_")
-            + class_19.method_88("A|\u007ff1d`zzf\u007fx9c{f%ygqd4wfdzi_")
-            + class_19.method_88("z~kfghas\"onisf`dnn}*{e~xk{ecye_")
-            + class_19.method_88("tzr5r{\u007feoqmfp{t5dxazs}v}`g\"_")
-            + class_19.method_88("|zpzcysat{p5~x\u007ftkqb5gfmx-pav|yo{AqR_")
-            + class_19.method_88("WY^T\u0015VYCTQNB\u0011\u0010__E\u0010Q^HU\u0006RF]G^C\u0010]T\u007fCw\u001f_")
-            + class_19.method_88("\\3r5rfwqt`>aqq:g`xcc`zv5}qaeeq&5WaB_")
-            + class_19.method_88("]2z4c`aq<awqa2\u007f4vts|eg#zca/|icn4@}R}B_")
-            + class_19.method_88("lblgu#hgdw`m`fi\"zfcg8\t_")
-            + class_19.method_88("\u007f\u0017QSQ^USZ\u0017IY\u001aZX]C\u0017Q^KD\u0001BAXA\u0016ZBKZ\u007fT_")
-            + class_19.method_88("_RX\\ZJ\u0015P_PXGMV\u001d[V\u0013VSU\u0013IWKXLV\u0002\u0013OGf\u0013p^e\\_")
-            + class_19.method_88("`z7yq~v4}5o{q{o4ewhat5w|i5hyc5nzWgNdD|\\z\u0012_")
-            + class_19.method_88("A|s5vyy5xz}g`dn|jz&b`g\"qhggrgqn5A{\u0016fE{B_")
-            + class_19.method_88("&fr5au`ad4ngv~\u007fvqg*5`zf5eu}5lrlpV`_cTxK_")
-            + class_19.method_88("PSZXPFSU\u0019^UEUYPV\u0001RWE\u0005QH\u0011H^D^TQ@Rt\u0010f^_")
-            + class_19.method_88("MP_JX\u0018NK^RWZAK\u0018\u0019oMXME]\\TNJG\u0015\u0005LN\\9\\uZhU{WeQ|^_")
-            + class_19.method_88("zr6ayq2rp\u007f>q|whlu`ozo4qveqcp)xoq\u0015`Y5X`A_")
-            + class_19.method_88("aqeaxzu5rz>paqy`qudydg\"tcp.}lzip\u0015`^p\u0011yS~TzY_")
-            + class_19.method_88("v~:muqm9ew}u{");
-         JOptionPane.showMessageDialog(GmDecompiler.field_30, var2, class_19.method_88("Pr}d!"), 1);
+            + "\n\n"
+            + "This major update contains:\n"
+            + "- Support for decompiling Instant Play games\n"
+            + "(Games are auto-detected)\n"
+            + "- Extraction of extensions from executables\n"
+            + "(a bug has been fixed from 2.0)\n"
+            + "- Extraction of a couple of other details,\n"
+            + "such as the game icon\n"
+            + "- A shiny new interface :3\n\n"
+            + "This program was made using\n"
+            + "publicly documented encryption\n"
+            + "and compression algorithms,\n"
+            + "information gleaned from documented\n"
+            + "file formats, and some common sense.\n"
+            + "I'd credit the relevant people, but\n"
+            + "I'm sure they'd rather not have their\n"
+            + "names mentioned here.\n\n"
+            + "I decided to make this tool public\n"
+            + "mainly because it was leaked, but also\n"
+            + "to make a point about the gmk encryption.\n"
+            + "The gmk encryption was designed to stop\n"
+            + "3rd party projects, and has effectively\n"
+            + "achieved nothing but an annoyance to\n"
+            + "these projects. Furthermore, the documenting\n"
+            + "of the gmk decryption scheme led to its\n"
+            + "testing on executables and hence the making\n"
+            + "of this tool.";
+         JOptionPane.showMessageDialog(GmDecompiler.field_30, var2, "About", 1);
       } else if (var1.getSource() == GmDecompiler.field_21) {
          GmDecompiler.method_64();
       } else if (var1.getSource() == GmDecompiler.field_23) {
@@ -54,7 +54,7 @@ class class_6 implements ActionListener {
 
             @Override
             public void interrupt() {
-               System.out.println(class_19.method_88("wqi{hmlnbz1"));
+               System.out.println("interrupted");
                super.interrupt();
             }
          };
@@ -63,14 +63,14 @@ class class_6 implements ActionListener {
          GmDecompiler.field_27.setEnabled(GmDecompiler.field_33.getSelectedIndex() == GmDecompiler.field_35[0].length - 1);
       } else if (var1.getSource() == GmDecompiler.field_41) {
          if (GmDecompiler.field_19.getSelectedIndex() == -1) {
-            GmDecompiler.method_62(class_19.method_88("Eojiqb!g.`lko'oodt!"));
+            GmDecompiler.method_62("Choose a game first");
          } else {
             String var4;
-            if (((class_5)GmDecompiler.field_19.getSelectedValue()).method_27().equals(class_19.method_88("q!d"))) {
-               var4 = class_19.method_88(";s{c");
+            if (((class_5)GmDecompiler.field_19.getSelectedValue()).method_27().equals("g61")) {
+               var4 = ".gm6";
                GmDecompiler.field_20.setFileFilter(GmDecompiler.field_26);
             } else {
-               var4 = class_19.method_88(";s{>");
+               var4 = ".gmk";
                GmDecompiler.field_20.setFileFilter(GmDecompiler.field_37);
             }
 
@@ -92,13 +92,13 @@ class class_6 implements ActionListener {
             @Override
             public void run() {
                if (GmDecompiler.field_19.getSelectedIndex() == -1) {
-                  GmDecompiler.method_62(class_19.method_88("Eojiqb!g.`lko'oodt!"));
+                  GmDecompiler.method_62("Choose a game first");
                } else {
                   final class_5 var2 = (class_5)GmDecompiler.field_19.getSelectedValue();
 
                   try {
                      GmDecompiler.field_36.method_69();
-                     if (var2.method_27().equals(class_19.method_88("q!d"))) {
+                     if (var2.method_27().equals("g61")) {
                         GmDecompiler.method_59(var2.field_5, new File(GmDecompiler.field_40.getText()));
                      } else {
                         GmDecompiler.method_58(var2.field_5, new File(GmDecompiler.field_40.getText()));
@@ -119,7 +119,7 @@ class class_6 implements ActionListener {
                         public void run() {
                            JOptionPane.showMessageDialog(
                               GmDecompiler.field_30,
-                              class_19.method_88("Ur|w6``qyvjaxfq~{3ewe|hbc\u007flv \u0019T}G4]~\u0016}Pw^3M}\u001etXf\u0002gIw\u0006|QzOa\ttG\u007fHa2uc}{)_")
+                              "Game successfully decompiled.\nYou'll need to get the other files from:\n"
                                  + class_18.method_73(var2.field_5).getAbsolutePath()
                            );
                         }

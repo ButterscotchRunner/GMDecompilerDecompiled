@@ -28,7 +28,7 @@ public class class_18 {
 
    // $VF: renamed from: a (java.io.File) java.io.File
    static File method_73(File var0) {
-      return method_80(var0, class_19.method_88(""));
+      return method_80(var0, "");
    }
 
    // $VF: renamed from: a (h, j, int, boolean, boolean) void
@@ -264,7 +264,7 @@ public class class_18 {
       var5 = var0.method_44();
       byte var6;
       String[] var7;
-      if (!var2.equals(class_19.method_88("")) && var1) {
+      if (!var2.equals("") && var1) {
          (var7 = new String[var5 + 1])[0] = var2;
          var6 = 1;
       } else {
