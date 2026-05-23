@@ -622,14 +622,14 @@ public class GmExtractor {
       }
 
       BinaryWriter writer = new BinaryWriter(out);
-      GmDecompiler.progressDialog.update(-1, "Extracting main settings block");
+      GmDecompiler.updateProgress(-1, "Extracting main settings block");
       byte[] settingsBlock = extractSettingsBlock(reader, strings, iconBytes);
       System.out.println("Skipping D3DX8.dll");
       reader.skip(reader.readInt());
       reader.skip(reader.readInt());
-      String sourcePath = GmDecompiler.getSourceFile().getAbsolutePath();
+      String sourcePath = source.getAbsolutePath();
       sourcePath = sourcePath.substring(0, Math.max(0, sourcePath.lastIndexOf(".exe")));
-      GmDecompiler.progressDialog.update(-1, "Decompressing Data");
+      GmDecompiler.updateProgress(-1, "Decompressing Data");
       int compressedLen = reader.readInt();
       byte[] compressed = new byte[compressedLen];
       reader.read(compressed);
@@ -640,41 +640,41 @@ public class GmExtractor {
       GmFileUtils.copyWithDecryption(decryptReader, decryptWriter, 0, true, true);
       decryptWriter.flush();
       byte[] gmrBytes = decryptedBuf.toByteArray();
-      GmFileUtils.writeFileWithExt(GmDecompiler.getSourceFile(), gmrBytes, ".gmr");
+      GmFileUtils.writeFileWithExt(source, gmrBytes, ".gmr");
       reader = new GmStreamReader(new ByteArrayInputStream(gmrBytes));
       reader.skip(4L);
       copyBytes(20, reader, writer);
       writer.flush();
       out.write(settingsBlock);
       reader.skip(4L);
-      GmDecompiler.progressDialog.update(-1, "Extracting Extensions");
+      GmDecompiler.updateProgress(-1, "Extracting Extensions");
       String[] extensionFiles = extractExtensions(reader, writer, source);
       String[][] resourceNames = new String[9][];
-      GmDecompiler.progressDialog.update(-1, "Reading Sounds");
+      GmDecompiler.updateProgress(-1, "Reading Sounds");
       resourceNames[0] = extractSounds(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Sprites");
+      GmDecompiler.updateProgress(-1, "Reading Sprites");
       resourceNames[1] = extractSprites(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Backgrounds");
+      GmDecompiler.updateProgress(-1, "Reading Backgrounds");
       resourceNames[2] = extractBackgrounds(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Paths");
+      GmDecompiler.updateProgress(-1, "Reading Paths");
       resourceNames[3] = extractPaths(reader, writer);
       resourceNames[4] = extractScripts(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Scripts");
+      GmDecompiler.updateProgress(-1, "Reading Scripts");
 
       try {
          Thread.sleep(2000L);
       } catch (InterruptedException ignored) {
       }
 
-      GmDecompiler.progressDialog.update(-1, "Reading Fonts");
+      GmDecompiler.updateProgress(-1, "Reading Fonts");
       resourceNames[5] = extractFonts(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Timelines");
+      GmDecompiler.updateProgress(-1, "Reading Timelines");
       resourceNames[6] = extractTimelines(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Objects");
+      GmDecompiler.updateProgress(-1, "Reading Objects");
       resourceNames[7] = extractObjects(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Rooms");
+      GmDecompiler.updateProgress(-1, "Reading Rooms");
       resourceNames[8] = extractRooms(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Finalising");
+      GmDecompiler.updateProgress(-1, "Finalising");
       rebuildGameInfo(reader, writer, extensionFiles);
       buildResourceTree(reader, writer, resourceNames, true);
    }
@@ -918,7 +918,7 @@ public class GmExtractor {
 
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream, boolean) void
    static void extractStandalone(InputStream in, OutputStream out, boolean readIcon) throws IOException, DataFormatException {
-      GmDecompiler.progressDialog.update(-1, "Initialising");
+      GmDecompiler.updateProgress(-1, "Initialising");
       int[][] knownOffsets = new int[][]{{0, 700000, 800000, 1420000, 1600000}, {-1, 457832, 486668, 1296488, 1393932}};
       GmStreamReader reader = in instanceof GmStreamReader ? (GmStreamReader)in : new GmStreamReader(in);
       reader.mark(Integer.MAX_VALUE);
@@ -955,7 +955,7 @@ public class GmExtractor {
          reader.skip(gmrOffset + 8);
       }
 
-      GmDecompiler.progressDialog.update(-1, "Extracting Includes");
+      GmDecompiler.updateProgress(-1, "Extracting Includes");
       int includeCount = reader.readInt();
       boolean removeAtEnd = reader.readBool();
       boolean dontOverwrite = reader.readBool();
@@ -988,7 +988,7 @@ public class GmExtractor {
          int compressedLen = reader.readInt();
          byte[] compressed = new byte[compressedLen];
          reader.read(compressed);
-         GmDecompiler.progressDialog.update(-1, "Decompressing Data");
+         GmDecompiler.updateProgress(-1, "Decompressing Data");
          byte[] decompressed = GmFileUtils.inflate(compressed, 0, compressedLen);
          GmStreamReader decryptReader = new GmStreamReader(new ByteArrayInputStream(decompressed));
          ByteArrayOutputStream decryptedBuf = new ByteArrayOutputStream();
@@ -999,34 +999,34 @@ public class GmExtractor {
       }
 
       BinaryWriter writer = new BinaryWriter(out);
-      GmDecompiler.progressDialog.update(-1, "Reading Game Settings");
+      GmDecompiler.updateProgress(-1, "Reading Game Settings");
       extractSettings(reader, writer, includeCount, removeAtEnd, dontOverwrite, includes, iconBytes);
       String[][] resourceNames = new String[9][];
-      GmDecompiler.progressDialog.update(-1, "Reading Sounds");
+      GmDecompiler.updateProgress(-1, "Reading Sounds");
       resourceNames[0] = extractSounds(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Sprites");
+      GmDecompiler.updateProgress(-1, "Reading Sprites");
       resourceNames[1] = extractSprites(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Backgrounds");
+      GmDecompiler.updateProgress(-1, "Reading Backgrounds");
       resourceNames[2] = extractBackgrounds(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Paths");
+      GmDecompiler.updateProgress(-1, "Reading Paths");
       resourceNames[3] = extractPaths(reader, writer);
       resourceNames[4] = extractScripts(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Scripts");
+      GmDecompiler.updateProgress(-1, "Reading Scripts");
 
       try {
          Thread.sleep(2000L);
       } catch (InterruptedException ignored) {
       }
 
-      GmDecompiler.progressDialog.update(-1, "Reading Fonts");
+      GmDecompiler.updateProgress(-1, "Reading Fonts");
       resourceNames[5] = extractFonts(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Timelines");
+      GmDecompiler.updateProgress(-1, "Reading Timelines");
       resourceNames[6] = extractTimelines(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Objects");
+      GmDecompiler.updateProgress(-1, "Reading Objects");
       resourceNames[7] = extractObjects(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Reading Rooms");
+      GmDecompiler.updateProgress(-1, "Reading Rooms");
       resourceNames[8] = extractRooms(reader, writer);
-      GmDecompiler.progressDialog.update(-1, "Finalising");
+      GmDecompiler.updateProgress(-1, "Finalising");
       extractMainSettings(reader, writer);
       buildResourceTree(reader, writer, resourceNames, false);
    }
@@ -1084,7 +1084,7 @@ public class GmExtractor {
 
    // $VF: renamed from: a (java.io.InputStream, java.io.OutputStream) void
    static void writeDecryptedData(InputStream in, OutputStream out) throws IOException {
-      GmDecompiler.progressDialog.update(-1, "Decrypting");
+      GmDecompiler.updateProgress(-1, "Decrypting");
       GmStreamReader reader = new GmStreamReader(in);
       reader.skip(1500000L);
       if (reader.readInt() != 1230500) {

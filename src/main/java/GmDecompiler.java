@@ -83,6 +83,14 @@ public class GmDecompiler {
    };
    // $VF: renamed from: D g
    static ProgressDialog progressDialog;
+
+   static void updateProgress(int percent, String message) {
+      if (progressDialog != null) {
+         progressDialog.update(percent, message);
+      } else {
+         System.out.println("[" + percent + "%] " + message);
+      }
+   }
    // $VF: renamed from: d t
    static SimpleFileFilter gmExtFilter;
    // $VF: renamed from: C javax.swing.JButton
@@ -232,7 +240,7 @@ public class GmDecompiler {
 
    // $VF: renamed from: d () void
    static void decompileGex() throws IOException, DataFormatException {
-      progressDialog.update(-1, "Decrypting");
+      updateProgress(-1, "Decrypting");
       GmStreamReader reader = new GmStreamReader(getSourceFile());
       reader.skip(8L);
       reader.setDecryptionVersion(reader.readInt(), false);
@@ -399,7 +407,7 @@ public class GmDecompiler {
 
    // $VF: renamed from: C () void
    static void decompileGameData() throws IOException, DataFormatException {
-      progressDialog.update(-1, "Decrypting");
+      updateProgress(-1, "Decrypting");
       File gedFile = GmFileUtils.replaceExtension(getSourceFile(), ".ged");
       if (!gedFile.exists()) {
          throw new IOException(
@@ -461,7 +469,7 @@ public class GmDecompiler {
 
    // $VF: renamed from: A () void
    static void decompileToGm7() throws IOException {
-      progressDialog.update(-1, "Decrypting");
+      updateProgress(-1, "Decrypting");
       GmStreamReader reader = new GmStreamReader(getSourceFile());
       BinaryWriter writer = new BinaryWriter(GmFileUtils.replaceExtension(getSourceFile(), ".gm7"));
       GmFileUtils.copyWithDecryption(reader, writer, 8, true, true);
