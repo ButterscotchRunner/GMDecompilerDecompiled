@@ -900,14 +900,11 @@ public class GmExtractor {
       (var8 = (var7 = new BufferedImage(n, n2, 5)).getGraphics()).setColor(new Color(GmDecompiler.ICON_HEADER_COLOR));
       var8.fillRect(0, 0, n, n2);
 
-      byte var9;
-      for (byte var10000 = var9 = 0; var10000 < n * n2 * 4; var10000 = var9) {
+      for (int var9 = 0; var9 < n * n2 * 4; var9 += 4) {
          int var10 = var9 / 4;
          if ((var6[var9 + 3] & 255) != 0) {
             var7.setRGB(var10 % n, var10 / n, var6[var9] & 255 | (var6[var9 + 1] & 255) << 8 | (var6[var9 + 2] & 255) << 16);
          }
-
-         var9 += 4;
       }
 
       ByteArrayOutputStream var14 = new ByteArrayOutputStream();
